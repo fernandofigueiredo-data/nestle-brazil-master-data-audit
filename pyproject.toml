@@ -1,5 +1,5 @@
 [project]
-name = "off-nestle"
+name = "nestle-brazil-master-data-audit"
 version = "0.1.0"
 description = "Auditoria de qualidade do cadastro público dos produtos Nestlé no Brasil (Open Food Facts)"
 readme = "README.md"

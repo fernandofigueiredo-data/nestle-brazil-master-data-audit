@@ -36,7 +36,7 @@ wheels = [
 ]
 
 [[package]]
-name = "off-nestle"
+name = "nestle-brazil-master-data-audit"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
