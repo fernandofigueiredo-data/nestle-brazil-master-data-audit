@@ -40,3 +40,15 @@ SELECT indicador, viabilidade_29_10, este_snapshot FROM (VALUES
   (7, 'cadastrados pelo fabricante',             1, (SELECT count(*) FROM n WHERE cadastro_fabricante))
 ) AS t(ordem, indicador, viabilidade_29_10, este_snapshot)
 ORDER BY ordem;
+
+-- 5. "Não se aplica" (passou nulo) só nas regras de consistência e unicidade (deve_ser_zero)
+SELECT 'nulo fora de R07–R10' AS conferencia, count(*) AS deve_ser_zero
+FROM dw.fato_resultado_regra
+WHERE snapshot_data = current_setting('off.snapshot')::date
+  AND passou IS NULL AND regra_id NOT IN ('R07', 'R08', 'R09', 'R10');
+
+-- 6. Lupa: produto isento não pode ter selo (deve_ser_zero)
+SELECT 'selo em produto isento' AS conferencia, count(*) AS deve_ser_zero
+FROM dw.vw_lupa
+WHERE snapshot_data = current_setting('off.snapshot')::date
+  AND motivo_isencao IS NOT NULL AND (alto_acucar_adic OR alto_gord_sat OR alto_sodio)

@@ -66,6 +66,7 @@ def main() -> None:
                     (args.snapshot, args.dump_modificado))
         roda_sql(cur, "10_staging_para_dw.sql")
         roda_sql(cur, "20_regras.sql")
+        roda_sql(cur, "30_views.sql")
         confere(cur)
     print("\ncarga concluída")
 

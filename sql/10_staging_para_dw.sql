@@ -91,11 +91,11 @@ JOIN dw.dim_produto p USING (code)
 JOIN dw.dim_marca m USING (marca_tag)
 GROUP BY 1, 2, 3;
 
+-- Todas as tags, inclusive a hierarquia de categorias (a lupa precisa dela para as isenções).
 INSERT INTO dw.fato_tag
 SELECT DISTINCT p.produto_id, current_setting('off.snapshot')::date, t.tipo, t.valor
 FROM staging.produto_tag t
-JOIN dw.dim_produto p USING (code)
-WHERE t.tipo <> 'categoria';
+JOIN dw.dim_produto p USING (code);
 
 -- Duplicatas do mesmo nutriente no array do OFF: fica a primeira não nula.
 INSERT INTO dw.fato_nutriente

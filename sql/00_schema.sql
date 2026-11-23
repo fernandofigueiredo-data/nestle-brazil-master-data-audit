@@ -34,7 +34,7 @@ CREATE TABLE staging.produto_marca (
     marca_tag text
 );
 
--- tipo: pais | categoria | estado | erro_off | aviso_off
+-- tipo: pais | categoria | estado | erro_off | aviso_off | nome_idioma
 CREATE TABLE staging.produto_tag (
     code  text,
     tipo  text,
@@ -154,11 +154,22 @@ CREATE TABLE IF NOT EXISTS dw.fato_resultado_regra (
     produto_id      int  NOT NULL,
     snapshot_data   date NOT NULL,
     regra_id        text NOT NULL REFERENCES dw.dim_regra,
-    passou          boolean NOT NULL,
+    passou          boolean,          -- nulo = não se aplica (ex.: R07 sem os macronutrientes)
     valor_observado text,
     PRIMARY KEY (produto_id, snapshot_data, regra_id),
     FOREIGN KEY (produto_id, snapshot_data) REFERENCES dw.fato_produto_snapshot ON DELETE CASCADE
 );
+
+-- Semana 2: regras de consistência podem não se aplicar a um produto (passou nulo).
+ALTER TABLE dw.fato_resultado_regra ALTER COLUMN passou DROP NOT NULL;
+
+CREATE EXTENSION IF NOT EXISTS unaccent;
+
+-- Nome para comparar duplicados (R10): minúsculas, sem acento, só letras e dígitos separados por espaço.
+CREATE OR REPLACE FUNCTION dw.nome_normalizado(nome text) RETURNS text
+LANGUAGE sql STABLE AS $$
+  SELECT nullif(trim(regexp_replace(lower(public.unaccent(nome)), '[^a-z0-9]+', ' ', 'g')), '')
+$$;
 
 -- Dígito verificador GS1 (EAN-8, UPC-12, EAN-13, GTIN-14)
 CREATE OR REPLACE FUNCTION dw.gtin_valido(code text) RETURNS boolean

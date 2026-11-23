@@ -22,14 +22,19 @@ Postgres local (`scripts/db.sh start`, porta 5433, banco `off_nestle`). Snapshot
 | `dw.dim_marca` | tag de marca | `marca_tag`, `empresa`, `e_grupo_nestle`, `exige_prefixo_nestle`, `decisao` |
 | `dw.ponte_produto_marca` | produto × marca | `ordem` |
 | `dw.fato_nutriente` | produto × nutriente | `valor_100` (por 100 g ou 100 ml, como vendido), `unidade` |
-| `dw.fato_tag` | produto × tag | `tipo` (pais, estado, erro_off, aviso_off), `valor` |
-| `dw.dim_regra` / `dw.fato_resultado_regra` | produto × regra × snapshot | `passou`, `valor_observado` |
+| `dw.fato_tag` | produto × tag | `tipo` (pais, categoria, estado, erro_off, aviso_off, nome_idioma), `valor` |
+| `dw.dim_regra` / `dw.fato_resultado_regra` | produto × regra × snapshot | `passou` (nulo = não se aplica), `valor_observado` |
+| `dw.vw_resultado`, `dw.vw_dqi_produto` | produto × regra / produto | `grupo` (Nestlé, concorrente ou Demais marcas), `passa_criticas` |
+| `dw.vw_benchmark_regra`, `dw.vw_benchmark_dqi` | grupo × regra / grupo | `avaliados`, `reprovados`, `pct_reprovados`, `dqi` |
+| `dw.vw_lupa` | produto | `aplica_lupa`, `verificavel`, `alto_acucar_adic`, `alto_gord_sat`, `alto_sodio`, `motivo_isencao` |
 
 Sódio no OFF está em **gramas** por 100 g. Multiplique por 1.000 para comparar com os limites em mg.
 
 ## Decisões
 Ver [docs/decisoes.md](docs/decisoes.md). As principais:
 - Nestlé = marca do grupo; nas marcas ambíguas, também exige prefixo GS1 da Nestlé.
-- DQI = % de produtos que passam em todas as regras **Críticas** (hoje R01, R03, R04).
+- DQI = % de produtos que passam em todas as regras **Críticas** (R01, R03, R04, R08). Nestlé 26,2% no snapshot 1.
 - R06 (tabela nutricional) é "Alta", fora do DQI: o que falta é sobretudo trans e fibra, provavelmente "0 g" não digitado.
 - Itens novos da RDC 429 (açúcares totais e adicionados) ficam na R12, separados da R06.
+- R07–R10 gravam `passou` nulo quando não se aplicam; o percentual é sobre os avaliados.
+- R07 reprova 184 produtos Nestlé, quase todos com gordura digitada como 0 g.

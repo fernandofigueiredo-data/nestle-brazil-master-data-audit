@@ -38,3 +38,15 @@ def test_gtin_valido(cur, code, valido):
 def test_prefixo_gs1(cur, code, prefixo):
     cur.execute("SELECT dw.prefixo_gs1(%s)", (code,))
     assert cur.fetchone()[0] == prefixo
+
+
+@pytest.mark.parametrize("nome, normalizado", [
+    ("Chocolate ao Leite Alpino", "chocolate ao leite alpino"),
+    ("Chocolate ao leite  ALPINO", "chocolate ao leite alpino"),
+    ("GOODNES. Postre PROTEIN", "goodnes postre protein"),
+    ("Nescafé Solúvel", "nescafe soluvel"),
+    ("  ---  ", None),
+])
+def test_nome_normalizado(cur, nome, normalizado):
+    cur.execute("SELECT dw.nome_normalizado(%s)", (nome,))
+    assert cur.fetchone()[0] == normalizado

@@ -82,6 +82,13 @@ def exporta_brasil(con, latam: Path, saida: Path) -> dict[str, int]:
             UNION ALL
             SELECT code, 'aviso_off', generate_subscripts(data_quality_warnings_tags, 1), unnest(data_quality_warnings_tags) FROM br
         )
+        UNION ALL
+        -- Idiomas em que o nome está preenchido (R11). O campo "lang" do OFF não serve:
+        -- marca "en" em produtos com nome em português.
+        SELECT code, 'nome_idioma', ordem, n.lang FROM (
+            SELECT code, unnest(product_name) AS n, generate_subscripts(product_name, 1) AS ordem FROM br
+        )
+        WHERE n.lang <> 'main' AND trim(n.text) <> ''
     """
     # Valores "como vendido" (Art. 19 da RDC 429): coluna 100g, não prepared_100g.
     nutriente = """

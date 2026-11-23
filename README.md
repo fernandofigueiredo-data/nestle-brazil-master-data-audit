@@ -12,7 +12,7 @@ Auditoria de qualidade de dados mestres sobre os **1.158 produtos Nestlé** (inc
 |---|---|---|
 | 0 | Viabilidade | ✅ 29/10/2026 |
 | 1 | Extração, modelo no Postgres, marcas revisadas, regras R01–R06, snapshot 1 | ✅ 23/11/2026 |
-| 2 | Regras R07–R12, benchmark, lupa ANVISA | — |
+| 2 | Regras R07–R12, benchmark, lupa ANVISA (views no Postgres) | ✅ 23/11/2026 |
 | 3 | Fila de correção, Excel, Power BI | — |
 | 4 | Snapshot 2, README final em inglês | — |
 
@@ -21,13 +21,25 @@ Auditoria de qualidade de dados mestres sobre os **1.158 produtos Nestlé** (inc
 | Indicador | Nestlé Brasil | Resto do Brasil |
 |---|--:|--:|
 | Produtos | 1.158 | 37.178 |
-| **Passam em todas as regras críticas (DQI)** | **26,3%** | — |
+| **Passam em todas as regras críticas (DQI)** | **26,2%** | **19,0%** |
 | Sem lista de ingredientes (R04) | 68,7% | 75,9% |
 | Sem categoria (R03) | 57,0% | 72,3% |
 | Sem conteúdo líquido legível (R05) | 21,8% | 56,7% |
 | Tabela nutricional incompleta (R06) | 86,5% | 89,6% |
 | Código de barras inválido (R01) | 1,2% | 1,1% |
 | Sem prefixo brasileiro 789/790 (R02, alerta) | 21,5% | 24,6% |
+| Sem açúcares totais e adicionados (R12) | 67,4% | 74,2% |
+| Sem nome em português (R11) | 33,2% | 53,0% |
+| Energia não bate com os macronutrientes (R07)¹ | 19,8% | 11,7% |
+| Possível duplicado (R10)¹ | 9,4% | 4,3% |
+| Sal não bate com o sódio (R09)¹ | 4,7% | 2,5% |
+| Macronutrientes acima de 105 g por 100 g (R08)¹ | 1,4% | 0,5% |
+
+¹ Sobre os produtos que têm os dados para a conta.
+
+- **Onde a Nestlé está pior que o resto:** consistência. Dos 184 produtos que reprovam na R07, 167 têm gordura digitada como 0 g (chocolates, biscoitos, sorvetes).
+- **Benchmark:** entre 19 concorrentes com a mesma régua, a Nestlé é a 9ª de 20 no DQI. Kraft Heinz (47,3%) e Italac (40,4%) lideram; Cacau Show (5,9%) fecha a lista.
+- **Lupa ANVISA:** só 288 produtos Nestlé (24,9%) têm os três nutrientes e a unidade para conferir o selo "alto em". Desses, 147 teriam ao menos um selo. O que mais falta é o açúcar adicionado.
 
 As regras estão descritas em [docs/catalogo-de-regras.md](docs/catalogo-de-regras.md), e cada escolha de limpeza, com o número que a justificou, em [docs/decisoes.md](docs/decisoes.md).
 
@@ -39,6 +51,8 @@ dump OFF (Parquet, 8 GB) ──► src/extrai.py (DuckDB) ──► CSVs do Bras
                       staging.* ──► sql/10_staging_para_dw.sql ──► dw.dim_* + dw.fato_*
                                                                                │
                                           sql/20_regras.sql ──► dw.fato_resultado_regra
+                                                                               │
+                  sql/30_views.sql ──► dw.vw_* (DQI, benchmark, lupa ANVISA)
                                                                                │
                                                      sql/90_conferencias.sql (falha se algo não bater)
 ```
@@ -66,7 +80,7 @@ Para usar outro Postgres, defina `DATABASE_URL`. Se os binários não estiverem 
 
 ```
 src/        extrai.py, carrega.py
-sql/        00_schema · 10_staging_para_dw · 20_regras · 90_conferencias
+sql/        00_schema · 10_staging_para_dw · 20_regras · 30_views · 90_conferencias
 data/ref/   marcas_grupo.csv (versionado); raw/ e processed/ ficam fora do Git
 docs/       catalogo-de-regras.md, decisoes.md
 tests/      funções SQL de código de barras

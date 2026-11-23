@@ -2,6 +2,47 @@
 
 Cada escolha de limpeza ou de regra, com o número que a justificou. Mais recente no topo.
 
+## Semana 2 (23/11/2026)
+
+### Regras R07–R12 (snapshot 1)
+| Regra | Nestlé: reprovados ÷ avaliados | Resto do Brasil |
+|---|--:|--:|
+| R07 energia × macronutrientes | 184 ÷ 927 (19,8%) | 11,7% |
+| R08 macronutrientes > 105 g | 13 ÷ 953 (1,4%) | 0,5% |
+| R09 sal × sódio | 26 ÷ 559 (4,7%) | 2,5% |
+| R10 possível duplicado | 84 ÷ 895 (9,4%) | 4,3% |
+| R11 sem nome em português | 384 ÷ 1.158 (33,2%) | 53,0% |
+| R12 sem açúcares totais e adicionados | 780 ÷ 1.158 (67,4%) | 74,2% |
+
+- **"Não se aplica" virou nulo em `passou`.** Sem gordura informada, a R07 não tem como dar certo nem errado. Contar como aprovado inflaria a regra; contar como reprovado puniria duas vezes o que a R06 já cobra. A coluna `passou` deixou de ser `NOT NULL`, e a conferência 5 garante que o nulo só aparece em R07–R10.
+- **R07: gordura digitada como zero.** Dos 184 produtos Nestlé reprovados, 168 declaram mais energia do que os macronutrientes explicam, e 167 têm gordura = 0 g (chocolates Talento e Alpino, biscoitos Bono, sorvetes). O zero é um valor digitado, não um campo vazio: não aparece na R06. É o achado de consistência mais forte até aqui.
+- **R07: tolerância de 20% ou 5 kcal.** Os 20% são a tolerância do próprio rótulo. Os 5 kcal evitam reprovar água e bebida zero por arredondamento. Com só os 20%, seriam 186 reprovados, não 184.
+- **R08 entra no DQI.** É crítica: mais de 105 g de macronutrientes em 100 g não existe. Muda pouco o índice (26,3% → 26,2%), porque quem reprova na R08 quase sempre já reprova em outra crítica.
+- **R10: todos os códigos do grupo reprovam.** Qual código fica é decisão de quem conhece o produto. Os 84 produtos Nestlé formam grupos como "Chocolate ao Leite Alpino 85 g" com dois códigos e "GOODNES Postre PROTEIN 115 g" com seis. O dono é a empresa, para que um "Leite Condensado 395 g" de duas marcas diferentes não vire duplicado.
+- **R11 mede o campo `pt`, não o `lang`.** O `lang` do OFF diz "en" em 146 produtos Nestlé, entre eles "Biscoito Nescau" e "Nescafé solúvel forte". A extração passou a gravar em que idiomas o nome está preenchido (`fato_tag`, tipo `nome_idioma`).
+- **R12 separa rótulo antigo de cadastro incompleto.** Dos 156 produtos Nestlé com a R06 completa, 25 (16%) não têm os itens novos da RDC 429.
+
+### DQI e benchmark (Q2)
+- **DQI Nestlé: 26,2%**, contra 19,0% no resto do Brasil. Entre as 19 concorrentes da lista, a Nestlé fica no meio: 9ª de 20, empatada com a Danone. As melhores são Kraft Heinz (47,3%, 55 produtos), Italac (40,4%, 47) e Piracanjuba (39,5%, 81); as piores, Cacau Show (5,9%) e M. Dias Branco (10,2%).
+- **Nas concorrentes pequenas, a diferença pode ser acaso.** Com 50 produtos, um ponto percentual é meio produto. A comparação justa (mesma categoria, intervalo de confiança) fica para o notebook de análise.
+- **Mix de categorias pesa.** A Nestlé é forte em chocolate e biscoito; JBS e BRF, em carne. Comparar o DQI bruto entre elas mistura qualidade do cadastro com tipo de produto.
+
+### Lupa ANVISA (Q3)
+| Produtos Nestlé | n |
+|---|--:|
+| Total | 1.158 |
+| Sem unidade (não dá para saber se é líquido) | 311 |
+| Isentos (leite, leite em pó, fórmula infantil, etc.) | 35 |
+| Entram na lupa | 818 |
+| **Verificáveis (os três nutrientes informados)** | **288 (24,9%)** |
+| Verificáveis com ao menos um selo "alto em" | 147 (51% dos verificáveis) |
+
+- Contando também quem tem só parte dos nutrientes, 209 produtos Nestlé teriam selo: 140 por gordura saturada, 124 por açúcar adicionado e 15 por sódio.
+- **O gargalo é o açúcar adicionado**: falta em 486 dos 818 produtos que entram na lupa.
+- **Categoria genérica de leite isenta só quando é a mais específica.** `en:milks` também é pai de leite aromatizado. Sem esse ajuste, o "Ninho" (categoria `en:milks`) aparecia como "alto em gordura saturada". Composto lácteo (Ninho Fases, Molico Fibras) não é leite e não é isento.
+- **Hipótese da RDC 429 não se confirma com força.** Produtos Nestlé cadastrados depois de 09/10/2023 têm açúcar adicionado em 38,1% dos casos; os de antes, em 33,7%. No resto do Brasil é o contrário (27,7% × 34,3%). A data de criação do cadastro no OFF não é a data do rótulo, então o teste é fraco.
+- **Valores suspeitos à vista.** "Nescau Lata 350g" declara 7 g de açúcar adicionado por 100 g; um achocolatado tem perto de 70 g. Parece valor por porção preparada. Fica como candidato para a fila da semana 3.
+
 ## Semana 1 (23/11/2026)
 
 ### Snapshot 1 (23/11/2026)
