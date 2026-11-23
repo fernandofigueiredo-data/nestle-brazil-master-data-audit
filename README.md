@@ -1,0 +1,74 @@
+# off-nestle · cadastro em dia
+
+**O cadastro público dos produtos Nestlé vendidos no Brasil é bom o bastante para um consumidor, um varejista ou um app de nutrição confiar nele? Onde estão os buracos, e o que corrigir primeiro?**
+
+Auditoria de qualidade de dados mestres sobre os **1.158 produtos Nestlé** (incluindo Garoto, Maggi, Nescau e Ninho) que o [Open Food Facts](https://world.openfoodfacts.org) lista no Brasil, com o mesmo método de trabalho de um time de Master Data: regras de validação em SQL, índice de qualidade, benchmark e fila de correção.
+
+> **Projeto independente, sem vínculo com a Nestlé.** Usa apenas dados públicos do Open Food Facts (licença [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)). O que se mede aqui é a qualidade da informação **pública e colaborativa** sobre os produtos: 1.157 dos 1.158 cadastros foram feitos pela comunidade, não pelo fabricante.
+
+## Status
+
+| Semana | Entrega | Status |
+|---|---|---|
+| 0 | Viabilidade | ✅ 29/10/2026 |
+| 1 | Extração, modelo no Postgres, marcas revisadas, regras R01–R06, snapshot 1 | ✅ 23/11/2026 |
+| 2 | Regras R07–R12, benchmark, lupa ANVISA | — |
+| 3 | Fila de correção, Excel, Power BI | — |
+| 4 | Snapshot 2, README final em inglês | — |
+
+## Primeiros números (snapshot de 23/11/2026)
+
+| Indicador | Nestlé Brasil | Resto do Brasil |
+|---|--:|--:|
+| Produtos | 1.158 | 37.178 |
+| **Passam em todas as regras críticas (DQI)** | **26,3%** | — |
+| Sem lista de ingredientes (R04) | 68,7% | 75,9% |
+| Sem categoria (R03) | 57,0% | 72,3% |
+| Sem conteúdo líquido legível (R05) | 21,8% | 56,7% |
+| Tabela nutricional incompleta (R06) | 86,5% | 89,6% |
+| Código de barras inválido (R01) | 1,2% | 1,1% |
+| Sem prefixo brasileiro 789/790 (R02, alerta) | 21,5% | 24,6% |
+
+As regras estão descritas em [docs/catalogo-de-regras.md](docs/catalogo-de-regras.md), e cada escolha de limpeza, com o número que a justificou, em [docs/decisoes.md](docs/decisoes.md).
+
+## Como funciona
+
+```
+dump OFF (Parquet, 8 GB) ──► src/extrai.py (DuckDB) ──► CSVs do Brasil ──► src/carrega.py
+                                                                               │
+                      staging.* ──► sql/10_staging_para_dw.sql ──► dw.dim_* + dw.fato_*
+                                                                               │
+                                          sql/20_regras.sql ──► dw.fato_resultado_regra
+                                                                               │
+                                                     sql/90_conferencias.sql (falha se algo não bater)
+```
+
+- **DuckDB** só para ler o dump de 8 GB; **Postgres** para o modelo, as regras e as views.
+- **Snapshots:** cada carga é datada. Rodar de novo daqui a um mês permite medir quanto a comunidade corrigiu (o Lead Time da semana 4).
+- **Marcas:** [data/ref/marcas_grupo.csv](data/ref/marcas_grupo.csv) foi revisada à mão, uma decisão por tag. Nas marcas ambíguas, o produto só conta como Nestlé se o código de barras também tiver um prefixo de empresa da Nestlé (7891000, 7891008 ou 761303).
+
+## Como reproduzir
+
+Requisitos: [uv](https://docs.astral.sh/uv/) e PostgreSQL 16+ (os binários; o script cria um banco local na porta 5433, sem senha).
+
+```bash
+uv sync
+scripts/db.sh init
+curl -L -o data/raw/food.parquet https://huggingface.co/datasets/openfoodfacts/product-database/resolve/main/food.parquet
+uv run python src/extrai.py data/raw/food.parquet --snapshot AAAA-MM-DD
+uv run python src/carrega.py --snapshot AAAA-MM-DD
+uv run pytest
+```
+
+Para usar outro Postgres, defina `DATABASE_URL`. Se os binários não estiverem em `/Library/PostgreSQL/18/bin`, defina `PGBIN`.
+
+## Estrutura
+
+```
+src/        extrai.py, carrega.py
+sql/        00_schema · 10_staging_para_dw · 20_regras · 90_conferencias
+data/ref/   marcas_grupo.csv (versionado); raw/ e processed/ ficam fora do Git
+docs/       catalogo-de-regras.md, decisoes.md
+tests/      funções SQL de código de barras
+viabilidade/ scripts da semana 0
+```

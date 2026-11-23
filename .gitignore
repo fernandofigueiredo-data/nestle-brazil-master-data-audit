@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# dados: licença ODbL exige atribuição; o repositório traz o código, não os dados
+data/raw/
+data/processed/
+data/viabilidade/
+
+# cluster Postgres local do projeto
+.pgdata/
+.pglog

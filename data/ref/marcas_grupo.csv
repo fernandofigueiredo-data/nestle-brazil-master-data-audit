@@ -1,0 +1,90 @@
+marca_tag,empresa,e_grupo_nestle,exige_prefixo_nestle,decisao,observacao
+nestle,Nestlé,true,false,incluir,
+nestl,Nestlé,true,false,incluir,tag truncada (NESTL)
+nestle5,Nestlé,true,false,incluir,erro de digitação; produto Ninho
+nestle-brasil,Nestlé,true,false,incluir,
+nestle-nescau,Nestlé,true,false,incluir,
+nestle-moca,Nestlé,true,false,incluir,
+nestle-mucilon,Nestlé,true,false,incluir,
+nestle-chandelle,Nestlé,true,false,incluir,
+nestle-naturnes,Nestlé,true,false,incluir,
+nestle-professional,Nestlé,true,false,incluir,
+nestle-health-science,Nestlé,true,false,incluir,
+nestle-goodnes,Nestlé,true,false,incluir,linha do Chile/Espanha marcada como Brasil
+goodnes,Nestlé,true,false,incluir,linha do Chile/Espanha marcada como Brasil
+nestle-savory,Nestlé,true,false,incluir,sorvetes Savory (Chile) marcados como Brasil
+nescafe,Nestlé,true,false,incluir,
+nescafe-dolce-gusto,Nestlé,true,false,incluir,
+dolce-gusto,Nestlé,true,false,incluir,
+nespresso,Nestlé,true,false,incluir,
+starbucks,Nestlé,true,true,incluir,licença Starbucks at Home; só com prefixo Nestlé
+nescau,Nestlé,true,false,incluir,
+ninho,Nestlé,true,false,incluir,
+molico,Nestlé,true,false,incluir,
+moca,Nestlé,true,false,incluir,
+maggi,Nestlé,true,false,incluir,
+nesfit,Nestlé,true,false,incluir,
+alpino,Nestlé,true,false,incluir,
+negresco,Nestlé,true,false,incluir,
+passatempo,Nestlé,true,false,incluir,
+kit-kat,Nestlé,true,false,incluir,
+kitkat,Nestlé,true,false,incluir,
+bono,Nestlé,true,false,incluir,
+prestigio,Nestlé,true,false,incluir,
+charge,Nestlé,true,false,incluir,
+galak,Nestlé,true,false,incluir,
+crunch,Nestlé,true,true,incluir,"também aparece em sorvete de outra empresa; só com prefixo Nestlé"
+chandelle,Nestlé,true,true,incluir,"também aparece em chantilly de outra empresa; só com prefixo Nestlé"
+chambinho,Nestlé,true,false,incluir,
+chamyto,Nestlé,true,false,incluir,
+suflair,Nestlé,true,false,incluir,
+mucilon,Nestlé,true,false,incluir,
+nan,Nestlé,true,false,incluir,
+neston,Nestlé,true,false,incluir,
+nestum,Nestlé,true,false,incluir,
+milo,Nestlé,true,false,incluir,
+tostines,Nestlé,true,false,incluir,
+natures-heart,Nestlé,true,false,incluir,
+nature-s-heart,Nestlé,true,false,incluir,
+garoto,Nestlé,true,false,incluir,Garoto pertence à Nestlé
+chocolates-garoto,Nestlé,true,false,incluir,
+garoto-talento,Nestlé,true,false,incluir,
+talento,Nestlé,true,false,incluir,Garoto
+baton,Nestlé,true,false,incluir,Garoto
+serenata-do-amor,Nestlé,true,false,incluir,Garoto
+nestle-waters-brasil,,false,false,verificar,São Lourenço; confirmar se o negócio de águas ainda é da Nestlé no Brasil
+sensacao,,false,false,excluir,doce de leite de outra empresa; o chocolate Sensação já vem com a tag nestle
+ideal,,false,false,excluir,marca de sucos e polpas sem relação com a Nestlé
+bold-crunch,,false,false,excluir,barra de proteína Bold
+momoca,,false,false,excluir,Mococa
+danoninho,Danone,false,false,concorrente,
+danone,Danone,false,false,concorrente,
+sadia,BRF,false,false,concorrente,
+perdigao,BRF,false,false,concorrente,
+qualy,BRF,false,false,concorrente,
+seara,JBS,false,false,concorrente,
+swift,JBS,false,false,concorrente,
+bauducco,Pandurata,false,false,concorrente,
+yoki,General Mills,false,false,concorrente,
+itambe,Lactalis,false,false,concorrente,
+batavo,Lactalis,false,false,concorrente,
+vigor,Lala,false,false,concorrente,
+lacta,Mondelez,false,false,concorrente,
+oreo,Mondelez,false,false,concorrente,
+mae-terra,Unilever,false,false,concorrente,
+knorr,Unilever,false,false,concorrente,
+hellmann-s,Unilever,false,false,concorrente,
+elma-chips,PepsiCo,false,false,concorrente,
+quaker,PepsiCo,false,false,concorrente,
+piraque,M. Dias Branco,false,false,concorrente,
+adria,M. Dias Branco,false,false,concorrente,
+vitarella,M. Dias Branco,false,false,concorrente,
+marilan,Marilan,false,false,concorrente,
+heinz,Kraft Heinz,false,false,concorrente,
+dr-oetker,Dr. Oetker,false,false,concorrente,
+aurora,Aurora,false,false,concorrente,
+piracanjuba,Piracanjuba,false,false,concorrente,
+italac,Italac,false,false,concorrente,
+cacau-show,Cacau Show,false,false,concorrente,
+arcor,Arcor,false,false,concorrente,
+soprole,,false,false,excluir,marca chilena marcada como Brasil

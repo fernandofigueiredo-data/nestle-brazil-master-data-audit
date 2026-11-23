@@ -1,0 +1,15 @@
+[project]
+name = "off-nestle"
+version = "0.1.0"
+description = "Auditoria de qualidade do cadastro público dos produtos Nestlé no Brasil (Open Food Facts)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=1.4",
+    "psycopg[binary]>=3.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]

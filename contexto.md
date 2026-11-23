@@ -1,0 +1,35 @@
+# Contexto do projeto
+
+## Objetivo
+Medir a qualidade do cadastro público (Open Food Facts) dos produtos Nestlé vendidos no Brasil, com regras de dados mestres, e dizer o que corrigir primeiro. Peça de portfólio para vagas do NBS (Nestlé Business Services) de Ribeirão Preto, em especial Master Data e BI.
+
+## Público
+Supervisor de Master Data, gestor de BI e recrutador. Linguagem de negócio, sem jargão estatístico.
+
+## Perguntas
+- Q1: qual é a qualidade do cadastro, e onde ela é pior (marca, categoria)?
+- Q2: a Nestlé está melhor ou pior que as concorrentes, com as mesmas regras?
+- Q3: quantos produtos dá para verificar contra a lupa da ANVISA, e quais teriam selo "alto em"?
+- Q4: o que corrigir primeiro (gravidade × popularidade)?
+
+## Dados
+Postgres local (`scripts/db.sh start`, porta 5433, banco `off_nestle`). Snapshot 1: 23/11/2026.
+
+| Tabela | Grão | Colunas principais |
+|---|---|---|
+| `dw.dim_produto` | código de barras | `code`, `prefixo_gs1`, `prefixo_brasil`, `prefixo_nestle` |
+| `dw.fato_produto_snapshot` | produto × snapshot | `nome`, `e_grupo_nestle`, `empresa`, `categoria_final`, `n_categorias`, `quantidade_valor`, `e_liquido`, `tem_ingredientes`, `scans_n`, `criado_em`, `modificado_em` |
+| `dw.dim_marca` | tag de marca | `marca_tag`, `empresa`, `e_grupo_nestle`, `exige_prefixo_nestle`, `decisao` |
+| `dw.ponte_produto_marca` | produto × marca | `ordem` |
+| `dw.fato_nutriente` | produto × nutriente | `valor_100` (por 100 g ou 100 ml, como vendido), `unidade` |
+| `dw.fato_tag` | produto × tag | `tipo` (pais, estado, erro_off, aviso_off), `valor` |
+| `dw.dim_regra` / `dw.fato_resultado_regra` | produto × regra × snapshot | `passou`, `valor_observado` |
+
+Sódio no OFF está em **gramas** por 100 g. Multiplique por 1.000 para comparar com os limites em mg.
+
+## Decisões
+Ver [docs/decisoes.md](docs/decisoes.md). As principais:
+- Nestlé = marca do grupo; nas marcas ambíguas, também exige prefixo GS1 da Nestlé.
+- DQI = % de produtos que passam em todas as regras **Críticas** (hoje R01, R03, R04).
+- R06 (tabela nutricional) é "Alta", fora do DQI: o que falta é sobretudo trans e fibra, provavelmente "0 g" não digitado.
+- Itens novos da RDC 429 (açúcares totais e adicionados) ficam na R12, separados da R06.
