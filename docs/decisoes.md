@@ -2,6 +2,32 @@
 
 Cada escolha de limpeza ou de regra, com o número que a justificou. Mais recente no topo.
 
+## Semana 3 (25/11/2026)
+
+### Fila de correção (Q4, `dw.vw_fila_correcao`)
+- **Uma linha por produto, não por regra.** Quem corrige abre a página do produto uma vez e resolve tudo o que estiver ali. A coluna `regras_reprovadas` lista todas as regras, e `acao_principal` traz a ação da mais grave (crítica antes de alta, depois pelo número da regra).
+- **Alertas não abrem chamado.** A R02 (prefixo fora do Brasil) sozinha não entra na fila: importado legítimo tem prefixo de fora.
+- **Prioridade = pontos × (1 + ln(1 + leituras)).** Pontos: Crítica 5, Alta 3, Média 1 por regra reprovada. As leituras (`scans_n`) vão de 0 a 27 nos produtos Nestlé, com mediana 0, então a popularidade multiplica a gravidade por no máximo 4,3. Com a leitura linear, o Nescau (27 leituras) passaria na frente de qualquer produto vazio só por ser popular.
+- **1.114 dos 1.158 produtos Nestlé estão na fila.** Pela regra mais grave: completar cadastro (705), transcrever do rótulo (374), mesclar duplicado (15), revisar código (14) e corrigir valor (6). A "correção de valor" parece pequena porque a R07 é Alta e quase sempre aparece junto com uma crítica de completude, que vem primeiro.
+- **O topo da fila é de produtos lidos e quase vazios**, como "Capuchino" (6 leituras, 6 regras) e "Nestlé Especialidades" (5 leituras, 6 regras).
+- **Limite da fila:** ela só pega o que as regras pegam. O Nescau Lata 350 g, com 7 g de açúcar adicionado por 100 g (um achocolatado tem perto de 70 g), não reprova em nenhuma regra. Ficou como exemplo na aba Lupa da planilha.
+
+### Planilha (`excel/solicitacao-correcao.xlsx`, gerada por `src/relatorio_semanal.py`)
+- **Fórmulas, não números colados.** Prioridade, dígito verificador, buscas de produto e regra e selos da lupa são fórmulas, para que quem abrir veja a regra e possa testar outros valores.
+- **Conferida sem Excel.** Sem LibreOffice nesta máquina, as fórmulas foram calculadas com a biblioteca `formulas` (motor de Excel em Python). Resultado: zero erros; as 100 prioridades da aba Fila iguais às do banco; os 7 códigos do validador com o mesmo resultado de `dw.gtin_valido` e dos testes.
+- **O Excel recalcula ao abrir** (`fullCalcOnLoad`), porque o `openpyxl` grava as fórmulas sem os valores.
+- **Exemplo real na aba Solicitações:** Bono Fininho Chocolate (7891000304877), 443 kcal por 100 g com gordura de 0 g, reprovado na R07.
+
+### Painel Power BI (`powerbi/nestle-master-data-audit.pbix`)
+- **Montado sem o Power BI Desktop**, que não roda no Mac, com o editor [pbix-mcp](https://pypi.org/project/pbix-mcp/). Dados: `src/exporta_powerbi.py`. Páginas e visuais: `src/visuais_powerbi.py`. O `.pbix` é binário, então a especificação em código é o que se revisa no Git.
+- **Modelo pequeno de propósito:** os 1.158 produtos Nestlé em detalhe (Produto, Resultado) e o resto do Brasil já agregado (Grupo, Benchmark). 15.339 linhas no total.
+- **Dados embutidos, sem conexão com o Postgres.** O "Atualizar" do Power BI não busca dados novos. Para outro snapshot, rode o exportador de novo e regrave as tabelas (ver `docs/powerbi.md`).
+- **Medida "Na fila" com `CALCULATE`, não `SUM`.** Com `SUM`, o gráfico por tipo de correção mostrava uma barra "(em branco)" com zero para os 44 produtos fora da fila.
+- **Situação na lupa com precedência:** isento > sem unidade > falta nutriente > verificável. Os 6 produtos isentos e sem unidade contam como isentos, então os totais são 35 + 305 + 530 + 288 = 1.158. Na semana 2, a tabela somava 311 "sem unidade" porque contava esses 6 duas vezes.
+- **Conferido contra o SQL** com o motor de DAX do pbix-mcp: DQI 26,2%, fila 1.114, verificáveis 288 e com selo 147 e 209; as 12 taxas por regra; o ranking das 21 empresas; as taxas por dimensão, marca e tipo de empresa. Tudo bate.
+- **Achado novo do benchmark:** na R07 (energia × macronutrientes), a Nestlé reprova 19,8%, as concorrentes 21,0% e o resto do Brasil 10,7%. O problema de "gordura 0 g" é das marcas grandes de chocolate e biscoito, não só da Nestlé.
+- **Não verificado:** a aparência do painel (fontes, quebras de rótulo, cortes). O arquivo passou no diagnóstico do pbix-mcp, mas não foi aberto no Power BI Desktop nem no Service.
+
 ## Semana 2 (23/11/2026)
 
 ### Regras R07–R12 (snapshot 1)

@@ -10,3 +10,6 @@ data/viabilidade/
 # cluster Postgres local do projeto
 .pgdata/
 .pglog
+
+# macOS
+.DS_Store

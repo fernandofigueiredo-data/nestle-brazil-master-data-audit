@@ -105,3 +105,61 @@ SELECT *,
        aplica_lupa AND acucares_adic_g IS NOT NULL AND gord_sat_g IS NOT NULL AND sodio_mg IS NOT NULL
          AS verificavel
 FROM base;
+
+-- Fila de correção (Q4, semana 3). Uma linha por produto com ao menos uma regra reprovada
+-- (alertas não entram: R02 sozinha não abre chamado). Ação e tipo de correção por regra
+-- em dw.ref_acao_regra; pesos por severidade.
+-- prioridade = pontos de gravidade × (1 + ln(1 + leituras)). As leituras (scans_n) vão de 0 a 27
+-- nos produtos Nestlé, então a popularidade multiplica a gravidade por no máximo ~4,3:
+-- um produto muito lido sobe na fila, mas não passa na frente de um erro crítico por si só.
+DROP TABLE IF EXISTS dw.ref_acao_regra CASCADE;
+CREATE TABLE dw.ref_acao_regra (
+    regra_id      text PRIMARY KEY REFERENCES dw.dim_regra,
+    tipo_correcao text NOT NULL,
+    acao          text NOT NULL
+);
+INSERT INTO dw.ref_acao_regra VALUES
+  ('R01', 'Revisar código',       'Conferir o código de barras na embalagem: o dígito verificador não fecha'),
+  ('R03', 'Completar cadastro',   'Classificar o produto em uma categoria'),
+  ('R04', 'Transcrever do rótulo','Transcrever a lista de ingredientes da foto do rótulo'),
+  ('R05', 'Completar cadastro',   'Informar o conteúdo líquido com número e unidade (g ou ml)'),
+  ('R06', 'Transcrever do rótulo','Completar a tabela nutricional (inclusive os itens com 0 g)'),
+  ('R07', 'Corrigir valor',       'Conferir energia e macronutrientes: a conta 4/4/9 não fecha (gordura 0 g?)'),
+  ('R08', 'Corrigir valor',       'Conferir macronutrientes: a soma passa de 105 g por 100 g'),
+  ('R09', 'Corrigir valor',       'Conferir sal e sódio: sal deveria ser 2,5 × sódio'),
+  ('R10', 'Mesclar duplicado',    'Verificar se é o mesmo produto de outro código e mesclar'),
+  ('R11', 'Completar cadastro',   'Preencher o nome em português'),
+  ('R12', 'Transcrever do rótulo','Informar açúcares totais e adicionados (rótulo pós-RDC 429)');
+
+CREATE OR REPLACE VIEW dw.vw_fila_correcao AS
+WITH reprov AS (
+  SELECT r.produto_id, r.snapshot_data, r.regra_id, r.severidade,
+         CASE r.severidade WHEN 'Crítica' THEN 5 WHEN 'Alta' THEN 3 WHEN 'Média' THEN 1 END AS peso,
+         CASE r.severidade WHEN 'Crítica' THEN 1 WHEN 'Alta' THEN 2 WHEN 'Média' THEN 3 END AS ordem_sev
+  FROM dw.vw_resultado r
+  WHERE NOT r.passou AND r.severidade <> 'Alerta'
+), por_produto AS (
+  SELECT produto_id, snapshot_data,
+         sum(peso) AS pontos_gravidade,
+         count(*) FILTER (WHERE severidade = 'Crítica') AS n_criticas,
+         count(*) FILTER (WHERE severidade = 'Alta')    AS n_altas,
+         count(*) FILTER (WHERE severidade = 'Média')   AS n_medias,
+         string_agg(regra_id, ',' ORDER BY regra_id)    AS regras_reprovadas,
+         (array_agg(regra_id ORDER BY ordem_sev, regra_id))[1] AS regra_principal
+  FROM reprov
+  GROUP BY 1, 2
+)
+SELECT p.snapshot_data, p.grupo, p.e_grupo_nestle, p.code, p.nome, p.categoria_final,
+       m.marca_tag AS marca_principal, coalesce(p.scans_n, 0) AS leituras,
+       q.n_criticas, q.n_altas, q.n_medias, q.regras_reprovadas, q.pontos_gravidade,
+       round((q.pontos_gravidade * (1 + ln(1 + coalesce(p.scans_n, 0))))::numeric, 2) AS prioridade,
+       rank() OVER (PARTITION BY p.snapshot_data, p.e_grupo_nestle
+                    ORDER BY q.pontos_gravidade * (1 + ln(1 + coalesce(p.scans_n, 0))) DESC,
+                             q.n_criticas DESC, p.code) AS posicao,
+       q.regra_principal, a.tipo_correcao, a.acao AS acao_principal,
+       'https://world.openfoodfacts.org/product/' || p.code AS link_off
+FROM por_produto q
+JOIN dw.vw_produto p USING (produto_id, snapshot_data)
+JOIN dw.fato_produto_snapshot f USING (produto_id, snapshot_data)
+LEFT JOIN dw.dim_marca m ON m.marca_id = f.marca_principal_id
+JOIN dw.ref_acao_regra a ON a.regra_id = q.regra_principal;

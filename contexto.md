@@ -27,6 +27,10 @@ Postgres local (`scripts/db.sh start`, porta 5433, banco `off_nestle`). Snapshot
 | `dw.vw_resultado`, `dw.vw_dqi_produto` | produto × regra / produto | `grupo` (Nestlé, concorrente ou Demais marcas), `passa_criticas` |
 | `dw.vw_benchmark_regra`, `dw.vw_benchmark_dqi` | grupo × regra / grupo | `avaliados`, `reprovados`, `pct_reprovados`, `dqi` |
 | `dw.vw_lupa` | produto | `aplica_lupa`, `verificavel`, `alto_acucar_adic`, `alto_gord_sat`, `alto_sodio`, `motivo_isencao` |
+| `dw.vw_fila_correcao` | produto com regra reprovada (sem alertas) | `regras_reprovadas`, `pontos_gravidade`, `prioridade`, `posicao`, `tipo_correcao`, `acao_principal`, `link_off` |
+| `dw.ref_acao_regra` | regra | `tipo_correcao`, `acao` (o que fazer quando a regra reprova) |
+
+Entregas da semana 3: `excel/solicitacao-correcao.xlsx` (`src/relatorio_semanal.py`) e `powerbi/nestle-master-data-audit.pbix` (`src/exporta_powerbi.py` + `src/visuais_powerbi.py`; ver `docs/powerbi.md`).
 
 Sódio no OFF está em **gramas** por 100 g. Multiplique por 1.000 para comparar com os limites em mg.
 

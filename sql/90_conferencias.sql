@@ -52,3 +52,16 @@ SELECT 'selo em produto isento' AS conferencia, count(*) AS deve_ser_zero
 FROM dw.vw_lupa
 WHERE snapshot_data = current_setting('off.snapshot')::date
   AND motivo_isencao IS NOT NULL AND (alto_acucar_adic OR alto_gord_sat OR alto_sodio)
+;
+
+-- 7. Fila: todo produto com regra reprovada (fora alertas) está na fila, e só eles (deve_ser_zero)
+SELECT 'fila × reprovações' AS conferencia,
+       abs((SELECT count(*) FROM dw.vw_fila_correcao WHERE snapshot_data = current_setting('off.snapshot')::date)
+         - (SELECT count(DISTINCT produto_id) FROM dw.vw_resultado
+            WHERE snapshot_data = current_setting('off.snapshot')::date AND NOT passou AND severidade <> 'Alerta'))
+       AS deve_ser_zero;
+
+-- 8. Toda regra que pode reprovar tem ação na fila (deve_ser_zero)
+SELECT 'regra sem ação' AS conferencia, count(*) AS deve_ser_zero
+FROM dw.dim_regra r LEFT JOIN dw.ref_acao_regra a USING (regra_id)
+WHERE r.severidade <> 'Alerta' AND a.regra_id IS NULL

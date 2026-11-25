@@ -13,7 +13,7 @@ Auditoria de qualidade de dados mestres sobre os **1.158 produtos Nestlé** (inc
 | 0 | Viabilidade | ✅ 29/10/2026 |
 | 1 | Extração, modelo no Postgres, marcas revisadas, regras R01–R06, snapshot 1 | ✅ 23/11/2026 |
 | 2 | Regras R07–R12, benchmark, lupa ANVISA (views no Postgres) | ✅ 23/11/2026 |
-| 3 | Fila de correção, Excel, Power BI | — |
+| 3 | Fila de correção, planilha Excel, painel Power BI | ✅ 25/11/2026 |
 | 4 | Snapshot 2, README final em inglês | — |
 
 ## Primeiros números (snapshot de 23/11/2026)
@@ -37,11 +37,28 @@ Auditoria de qualidade de dados mestres sobre os **1.158 produtos Nestlé** (inc
 
 ¹ Sobre os produtos que têm os dados para a conta.
 
-- **Onde a Nestlé está pior que o resto:** consistência. Dos 184 produtos que reprovam na R07, 167 têm gordura digitada como 0 g (chocolates, biscoitos, sorvetes).
+- **Onde a Nestlé está pior que o resto do Brasil:** consistência. Dos 184 produtos que reprovam na R07, 167 têm gordura digitada como 0 g (chocolates, biscoitos, sorvetes). As concorrentes reprovam na mesma proporção (21,0%), então é um problema das marcas grandes de chocolate e biscoito, não só da Nestlé.
 - **Benchmark:** entre 19 concorrentes com a mesma régua, a Nestlé é a 9ª de 20 no DQI. Kraft Heinz (47,3%) e Italac (40,4%) lideram; Cacau Show (5,9%) fecha a lista.
 - **Lupa ANVISA:** só 288 produtos Nestlé (24,9%) têm os três nutrientes e a unidade para conferir o selo "alto em". Desses, 147 teriam ao menos um selo. O que mais falta é o açúcar adicionado.
 
 As regras estão descritas em [docs/catalogo-de-regras.md](docs/catalogo-de-regras.md), e cada escolha de limpeza, com o número que a justificou, em [docs/decisoes.md](docs/decisoes.md).
+
+## O que corrigir primeiro
+
+**1.114 dos 1.158 produtos Nestlé** reprovam em ao menos uma regra (fora alertas) e entram na fila de correção (`dw.vw_fila_correcao`). A prioridade soma a gravidade das regras reprovadas (Crítica 5, Alta 3, Média 1) e multiplica por `1 + ln(1 + leituras)`, para que produtos consultados com frequência subam sem atropelar a gravidade.
+
+| Tipo de trabalho (regra mais grave) | Produtos |
+|---|--:|
+| Completar cadastro (categoria, conteúdo, nome) | 705 |
+| Transcrever do rótulo (ingredientes, tabela nutricional) | 374 |
+| Mesclar duplicado | 15 |
+| Revisar código de barras | 14 |
+| Corrigir valor (energia, sal, macronutrientes) | 6 |
+
+## Entregas para o time de Master Data
+
+- **[excel/solicitacao-correcao.xlsx](excel/solicitacao-correcao.xlsx):** a fila priorizada, com status e responsável; um validador de código de barras GS1; o registro de solicitações de correção, com buscas automáticas de produto e regra; e um simulador da lupa ANVISA. Tudo em fórmulas, gerado por `src/relatorio_semanal.py`.
+- **[powerbi/nestle-master-data-audit.pbix](powerbi/nestle-master-data-audit.pbix):** painel em 5 páginas (visão geral, marcas e dimensões, benchmark, lupa ANVISA e fila de correção), com 17 medidas DAX. Foi montado sem o Power BI Desktop e conferido contra o SQL. Detalhes e limitações em [docs/powerbi.md](docs/powerbi.md).
 
 ## Como funciona
 
@@ -71,18 +88,24 @@ scripts/db.sh init
 curl -L -o data/raw/food.parquet https://huggingface.co/datasets/openfoodfacts/product-database/resolve/main/food.parquet
 uv run python src/extrai.py data/raw/food.parquet --snapshot AAAA-MM-DD
 uv run python src/carrega.py --snapshot AAAA-MM-DD
+uv run python src/relatorio_semanal.py --snapshot AAAA-MM-DD
+uv run python src/exporta_powerbi.py --snapshot AAAA-MM-DD
 uv run pytest
 ```
+
+O painel Power BI é montado a partir do que o `exporta_powerbi.py` gera; o passo a passo está em [docs/powerbi.md](docs/powerbi.md).
 
 Para usar outro Postgres, defina `DATABASE_URL`. Se os binários não estiverem em `/Library/PostgreSQL/18/bin`, defina `PGBIN`.
 
 ## Estrutura
 
 ```
-src/        extrai.py, carrega.py
-sql/        00_schema · 10_staging_para_dw · 20_regras · 30_views · 90_conferencias
+src/        extrai.py, carrega.py, relatorio_semanal.py, exporta_powerbi.py, visuais_powerbi.py
+sql/        00_schema · 10_staging_para_dw · 20_regras · 30_views (com a fila) · 90_conferencias
 data/ref/   marcas_grupo.csv (versionado); raw/ e processed/ ficam fora do Git
-docs/       catalogo-de-regras.md, decisoes.md
+excel/      solicitacao-correcao.xlsx
+powerbi/    nestle-master-data-audit.pbix
+docs/       catalogo-de-regras.md, decisoes.md, powerbi.md
 tests/      funções SQL de código de barras
 viabilidade/ scripts da semana 0
 ```
