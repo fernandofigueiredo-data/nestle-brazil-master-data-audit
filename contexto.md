@@ -32,6 +32,8 @@ Postgres local (`scripts/db.sh start`, porta 5433, banco `off_nestle`). Snapshot
 
 Entregas da semana 3: `excel/solicitacao-correcao.xlsx` (`src/relatorio_semanal.py`) e `powerbi/nestle-master-data-audit.pbix` (`src/exporta_powerbi.py` + `src/visuais_powerbi.py`; ver `docs/powerbi.md`).
 
+Notebook: `notebooks/01_limpeza_explicada.ipynb` mostra as decisões de limpeza com os dados (só lê o banco e o dump). Para abrir: `uv run --group notebook jupyter lab notebooks/`. Ao ler `marcas_grupo.csv` com pandas, use `keep_default_na=False`: a tag `nan` (marca NAN) vira vazio no padrão.
+
 Sódio no OFF está em **gramas** por 100 g. Multiplique por 1.000 para comparar com os limites em mg.
 
 ## Decisões

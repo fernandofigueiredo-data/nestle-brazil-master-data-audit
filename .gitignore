@@ -13,3 +13,8 @@ data/viabilidade/
 
 # macOS
 .DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter/
+.jupyter_ystore.db

@@ -2,6 +2,15 @@
 
 Cada escolha de limpeza ou de regra, com o número que a justificou. Mais recente no topo.
 
+## Notebook de limpeza (27/11/2026)
+
+`notebooks/01_limpeza_explicada.ipynb` mostra cada decisão de limpeza com os dados na tela. Ele só consulta o banco e o dump: a lógica continua em `src/extrai.py` e no SQL. Montar o notebook revelou quatro pontos novos. Nenhum muda os números já publicados.
+
+- **A tag `nan` é uma marca.** A NAN (fórmula infantil) tem a tag `nan`, e o pandas, com as opções padrão, lê esse texto como valor vazio. Perderia 2 produtos. O notebook lê a lista com `keep_default_na=False`. A carga no Postgres não tem o problema, porque lê o CSV como texto.
+- **Categorias também precisam de normalização.** Entre os produtos com `en:milks`, há 3 erros de isenção da lupa, todos vindos da categoria. A bebida láctea Nescau está isenta, porque foi cadastrada como "leite pasteurizado". O "Leite integral em pó" ficou fora da isenção, porque a categoria foi digitada à mão (`pt:Leite em pó`). O "Leite Ninho" também ficou fora, porque a categoria mais específica é a genérica "laticínios". O efeito na lupa é pequeno, mas normalizar as tags de categoria, como já é feito com as marcas, fica como melhoria.
+- **Unidade só pelo campo estruturado.** 58 produtos têm o número do conteúdo e o texto com a unidade ("1 kg"), mas o campo de unidade está vazio. A carga não tenta ler a unidade do texto livre, então esses 58 contam como "sem unidade" na lupa.
+- **Valor na base errada passa por todas as regras.** Quatro cadastros de Nescau em pó declaram 7 g de açúcar adicionado por 100 g, contra perto de 70 g esperados. Pegar esse tipo de erro exigiria uma faixa esperada por categoria; fica como limitação.
+
 ## Semana 3 (25/11/2026)
 
 ### Fila de correção (Q4, `dw.vw_fila_correcao`)
@@ -50,7 +59,7 @@ Cada escolha de limpeza ou de regra, com o número que a justificou. Mais recent
 
 ### DQI e benchmark (Q2)
 - **DQI Nestlé: 26,2%**, contra 19,0% no resto do Brasil. Entre as 19 concorrentes da lista, a Nestlé fica no meio: 9ª de 20, empatada com a Danone. As melhores são Kraft Heinz (47,3%, 55 produtos), Italac (40,4%, 47) e Piracanjuba (39,5%, 81); as piores, Cacau Show (5,9%) e M. Dias Branco (10,2%).
-- **Nas concorrentes pequenas, a diferença pode ser acaso.** Com 50 produtos, um ponto percentual é meio produto. A comparação justa (mesma categoria, intervalo de confiança) fica para o notebook de análise.
+- **Nas concorrentes pequenas, a diferença pode ser acaso.** Com 50 produtos, um ponto percentual é meio produto. A comparação justa (mesma categoria, intervalo de confiança) ainda não foi feita; fica como melhoria.
 - **Mix de categorias pesa.** A Nestlé é forte em chocolate e biscoito; JBS e BRF, em carne. Comparar o DQI bruto entre elas mistura qualidade do cadastro com tipo de produto.
 
 ### Lupa ANVISA (Q3)

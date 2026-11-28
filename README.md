@@ -41,7 +41,7 @@ Auditoria de qualidade de dados mestres sobre os **1.158 produtos Nestlé** (inc
 - **Benchmark:** entre 19 concorrentes com a mesma régua, a Nestlé é a 9ª de 20 no DQI. Kraft Heinz (47,3%) e Italac (40,4%) lideram; Cacau Show (5,9%) fecha a lista.
 - **Lupa ANVISA:** só 288 produtos Nestlé (24,9%) têm os três nutrientes e a unidade para conferir o selo "alto em". Desses, 147 teriam ao menos um selo. O que mais falta é o açúcar adicionado.
 
-As regras estão descritas em [docs/catalogo-de-regras.md](docs/catalogo-de-regras.md), e cada escolha de limpeza, com o número que a justificou, em [docs/decisoes.md](docs/decisoes.md).
+As regras estão descritas em [docs/catalogo-de-regras.md](docs/catalogo-de-regras.md), e cada escolha de limpeza, com o número que a justificou, em [docs/decisoes.md](docs/decisoes.md). O notebook [notebooks/01_limpeza_explicada.ipynb](notebooks/01_limpeza_explicada.ipynb) mostra essas escolhas com os dados na tela, das tags de marca à isenção do leite na lupa.
 
 ## O que corrigir primeiro
 
@@ -95,6 +95,8 @@ uv run pytest
 
 O painel Power BI é montado a partir do que o `exporta_powerbi.py` gera; o passo a passo está em [docs/powerbi.md](docs/powerbi.md).
 
+Para abrir o notebook de limpeza (com o banco rodando): `uv run --group notebook jupyter lab notebooks/`.
+
 Para usar outro Postgres, defina `DATABASE_URL`. Se os binários não estiverem em `/Library/PostgreSQL/18/bin`, defina `PGBIN`.
 
 ## Estrutura
@@ -105,6 +107,7 @@ sql/        00_schema · 10_staging_para_dw · 20_regras · 30_views (com a fila
 data/ref/   marcas_grupo.csv (versionado); raw/ e processed/ ficam fora do Git
 excel/      solicitacao-correcao.xlsx
 powerbi/    nestle-master-data-audit.pbix
+notebooks/  01_limpeza_explicada.ipynb (só lê; a limpeza roda em src/ e sql/)
 docs/       catalogo-de-regras.md, decisoes.md, powerbi.md
 tests/      funções SQL de código de barras
 viabilidade/ scripts da semana 0
