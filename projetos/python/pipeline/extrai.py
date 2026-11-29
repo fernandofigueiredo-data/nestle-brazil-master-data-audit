@@ -1,7 +1,7 @@
 """Extrai os produtos do Brasil do dump Parquet do Open Food Facts para CSVs planos.
 
 Uso:
-    uv run python src/extrai.py data/raw/food.parquet --snapshot 2026-11-23
+    uv run python projetos/python/pipeline/extrai.py data/raw/food.parquet --snapshot 2026-11-23
 
 Gera em data/processed/<snapshot>/: produto.csv, produto_marca.csv, produto_tag.csv,
 produto_nutriente.csv. Também guarda o recorte da América Latina em
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import duckdb
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[3]  # projetos/python/pipeline → raiz
 PAISES_LATAM = [
     "en:brazil", "en:mexico", "en:chile", "en:argentina", "en:colombia",
     "en:peru", "en:ecuador", "en:uruguay", "en:paraguay",

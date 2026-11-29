@@ -1,5 +1,5 @@
 -- Conferências pós-carga. Snapshot em: SET off.snapshot = 'AAAA-MM-DD';
--- Cada consulta devolve linhas para inspeção; scripts/confere.py falha se uma conferência "deve_ser_zero" não der zero.
+-- Cada consulta devolve linhas para inspeção; projetos/python/pipeline/carrega.py falha se uma conferência "deve_ser_zero" não der zero.
 
 -- 1. Staging e DW com o mesmo número de produtos
 SELECT 'produtos staging × dw' AS conferencia,

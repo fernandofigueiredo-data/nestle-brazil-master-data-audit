@@ -1,6 +1,6 @@
 # Painel Power BI
 
-`powerbi/nestle-master-data-audit.pbix` · 5 páginas de 1280 × 720 · snapshot de 23/11/2026
+`projetos/powerbi/nestle-master-data-audit.pbix` · 5 páginas de 1280 × 720 · snapshot de 23/11/2026
 
 ## Páginas
 
@@ -21,7 +21,7 @@ Produto (1.158) ◄── Resultado (13.896) ──► Regra (12) ◄── Benc
 - **Produto:** um produto Nestlé por linha, com DQI, fila e lupa já calculados no Postgres.
 - **Resultado:** produto × regra (`reprovado`, `avaliado`; "não se aplica" tem `avaliado` = 0).
 - **Grupo** e **Benchmark:** todas as empresas, já agregadas (Nestlé, 19 concorrentes e "Demais marcas").
-- **17 medidas DAX**, listadas em `src/exporta_powerbi.py` (`MEDIDAS`). As principais:
+- **17 medidas DAX**, listadas em `projetos/python/pipeline/exporta_powerbi.py` (`MEDIDAS`). As principais:
 
 ```dax
 DQI = DIVIDE([Aprovados nas críticas], [Produtos])
@@ -37,17 +37,17 @@ O filtro de dimensão da página 2 muda as reprovações, mas não o DQI. O DQI 
 
 Sem o Power BI Desktop, que não roda no Mac, com o editor [pbix-mcp](https://pypi.org/project/pbix-mcp/) chamado pelo Claude Code:
 
-1. `uv run python src/exporta_powerbi.py --snapshot 2026-11-23`: lê as views do Postgres e grava um NDJSON por tabela, mais `modelo.json` (colunas, tipos, relações e medidas), em `data/processed/<snapshot>/powerbi/`.
+1. `uv run python projetos/python/pipeline/exporta_powerbi.py --snapshot 2026-11-23`: lê as views do Postgres e grava um NDJSON por tabela, mais `modelo.json` (colunas, tipos, relações e medidas), em `data/processed/<snapshot>/powerbi/`.
 2. `pbix_create`, com as tabelas, as relações e as medidas do `modelo.json`.
-3. `uv run python src/visuais_powerbi.py`: gera a configuração de cada visual (posição, campos e ordenação). Cada item vira uma chamada a `pbix_add_visual`, seguida de `pbix_format_visual` para o título.
+3. `uv run python projetos/python/pipeline/visuais_powerbi.py`: gera a configuração de cada visual (posição, campos e ordenação). Cada item vira uma chamada a `pbix_add_visual`, seguida de `pbix_format_visual` para o título.
 4. `pbix_doctor`: diagnóstico de todas as camadas do arquivo (sem erros), e `pbix_evaluate_dax` para conferir as medidas contra o SQL.
 
 ## Como atualizar para um novo snapshot
 
 Os dados estão embutidos no arquivo: não há conexão com o Postgres, então o botão "Atualizar" não traz dados novos.
 
-1. Carregue o snapshot novo (`src/extrai.py` e `src/carrega.py`).
-2. Rode `src/exporta_powerbi.py --snapshot <nova data>`.
+1. Carregue o snapshot novo (`projetos/python/pipeline/extrai.py` e `projetos/python/pipeline/carrega.py`).
+2. Rode `projetos/python/pipeline/exporta_powerbi.py --snapshot <nova data>`.
 3. Regrave cada tabela com `pbix_set_table_data` (o layout e as medidas não mudam) e atualize a data nos títulos das páginas.
 
 ## O que ainda falta conferir no Power BI

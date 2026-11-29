@@ -4,7 +4,7 @@ Cada escolha de limpeza ou de regra, com o número que a justificou. Mais recent
 
 ## Notebook de limpeza (27/11/2026)
 
-`notebooks/01_limpeza_explicada.ipynb` mostra cada decisão de limpeza com os dados na tela. Ele só consulta o banco e o dump: a lógica continua em `src/extrai.py` e no SQL. Montar o notebook revelou quatro pontos novos. Nenhum muda os números já publicados.
+Um notebook de aprofundamento (`notebooks/01_limpeza_explicada.ipynb`, commit 8d65618; saiu do portfólio na reorganização de 29/11/2026) mostrou cada decisão de limpeza com os dados na tela. Ele só consultava o banco e o dump: a lógica continua em `projetos/python/pipeline/extrai.py` e no SQL. Montar o notebook revelou quatro pontos novos. Nenhum muda os números já publicados.
 
 - **A tag `nan` é uma marca.** A NAN (fórmula infantil) tem a tag `nan`, e o pandas, com as opções padrão, lê esse texto como valor vazio. Perderia 2 produtos. O notebook lê a lista com `keep_default_na=False`. A carga no Postgres não tem o problema, porque lê o CSV como texto.
 - **Categorias também precisam de normalização.** Entre os produtos com `en:milks`, há 3 erros de isenção da lupa, todos vindos da categoria. A bebida láctea Nescau está isenta, porque foi cadastrada como "leite pasteurizado". O "Leite integral em pó" ficou fora da isenção, porque a categoria foi digitada à mão (`pt:Leite em pó`). O "Leite Ninho" também ficou fora, porque a categoria mais específica é a genérica "laticínios". O efeito na lupa é pequeno, mas normalizar as tags de categoria, como já é feito com as marcas, fica como melhoria.
@@ -21,14 +21,14 @@ Cada escolha de limpeza ou de regra, com o número que a justificou. Mais recent
 - **O topo da fila é de produtos lidos e quase vazios**, como "Capuchino" (6 leituras, 6 regras) e "Nestlé Especialidades" (5 leituras, 6 regras).
 - **Limite da fila:** ela só pega o que as regras pegam. O Nescau Lata 350 g, com 7 g de açúcar adicionado por 100 g (um achocolatado tem perto de 70 g), não reprova em nenhuma regra. Ficou como exemplo na aba Lupa da planilha.
 
-### Planilha (`excel/solicitacao-correcao.xlsx`, gerada por `src/relatorio_semanal.py`)
+### Planilha (`projetos/excel/solicitacao-correcao.xlsx`, gerada por `projetos/python/pipeline/relatorio_semanal.py`)
 - **Fórmulas, não números colados.** Prioridade, dígito verificador, buscas de produto e regra e selos da lupa são fórmulas, para que quem abrir veja a regra e possa testar outros valores.
 - **Conferida sem Excel.** Sem LibreOffice nesta máquina, as fórmulas foram calculadas com a biblioteca `formulas` (motor de Excel em Python). Resultado: zero erros; as 100 prioridades da aba Fila iguais às do banco; os 7 códigos do validador com o mesmo resultado de `dw.gtin_valido` e dos testes.
 - **O Excel recalcula ao abrir** (`fullCalcOnLoad`), porque o `openpyxl` grava as fórmulas sem os valores.
 - **Exemplo real na aba Solicitações:** Bono Fininho Chocolate (7891000304877), 443 kcal por 100 g com gordura de 0 g, reprovado na R07.
 
-### Painel Power BI (`powerbi/nestle-master-data-audit.pbix`)
-- **Montado sem o Power BI Desktop**, que não roda no Mac, com o editor [pbix-mcp](https://pypi.org/project/pbix-mcp/). Dados: `src/exporta_powerbi.py`. Páginas e visuais: `src/visuais_powerbi.py`. O `.pbix` é binário, então a especificação em código é o que se revisa no Git.
+### Painel Power BI (`projetos/powerbi/nestle-master-data-audit.pbix`)
+- **Montado sem o Power BI Desktop**, que não roda no Mac, com o editor [pbix-mcp](https://pypi.org/project/pbix-mcp/). Dados: `projetos/python/pipeline/exporta_powerbi.py`. Páginas e visuais: `projetos/python/pipeline/visuais_powerbi.py`. O `.pbix` é binário, então a especificação em código é o que se revisa no Git.
 - **Modelo pequeno de propósito:** os 1.158 produtos Nestlé em detalhe (Produto, Resultado) e o resto do Brasil já agregado (Grupo, Benchmark). 15.339 linhas no total.
 - **Dados embutidos, sem conexão com o Postgres.** O "Atualizar" do Power BI não busca dados novos. Para outro snapshot, rode o exportador de novo e regrave as tabelas (ver `docs/powerbi.md`).
 - **Medida "Na fila" com `CALCULATE`, não `SUM`.** Com `SUM`, o gráfico por tipo de correção mostrava uma barra "(em branco)" com zero para os 44 produtos fora da fila.

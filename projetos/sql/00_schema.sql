@@ -4,7 +4,7 @@ DROP SCHEMA IF EXISTS staging CASCADE;
 CREATE SCHEMA staging;
 CREATE SCHEMA IF NOT EXISTS dw;
 
--- Staging: espelho dos CSVs gerados por src/extrai.py, tudo como texto.
+-- Staging: espelho dos CSVs gerados por projetos/python/pipeline/extrai.py, tudo como texto.
 CREATE TABLE staging.produto (
     code                  text,
     nome                  text,

@@ -1,7 +1,7 @@
 """Exporta as tabelas do painel Power BI a partir das views do Postgres.
 
 Uso:
-    uv run python src/exporta_powerbi.py --snapshot 2026-11-23
+    uv run python projetos/python/pipeline/exporta_powerbi.py --snapshot 2026-11-23
 
 Grava em data/processed/<snapshot>/powerbi/ um NDJSON por tabela (uma linha JSON por registro,
 o formato que o pbix-mcp lê com "rows_path") e modelo.json com colunas, tipos, relações e medidas.
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import psycopg
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[3]  # projetos/python/pipeline → raiz
 URL_PADRAO = "postgresql://localhost:5433/off_nestle"
 
 ROTULOS_REGRA = {
