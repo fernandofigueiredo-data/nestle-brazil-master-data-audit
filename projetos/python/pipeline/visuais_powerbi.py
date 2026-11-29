@@ -1,7 +1,7 @@
-"""Especificação das páginas e visuais do painel Power BI (powerbi/nestle-master-data-audit.pbix).
+"""Especificação das páginas e visuais do painel Power BI (projetos/powerbi/nestle-master-data-audit.pbix).
 
 Uso:
-    uv run python src/visuais_powerbi.py > data/processed/visuais.json
+    uv run python projetos/python/pipeline/visuais_powerbi.py > data/processed/visuais.json
 
 Gera, para cada visual, a configuração que o pbix-mcp (pbix_add_visual) recebe: posição,
 tipo, campos (prototypeQuery + projections) e ordenação. Manter a especificação em código
@@ -141,7 +141,7 @@ def especificacao() -> list[dict]:
     # 4 · Fila de correção
     v.append(cabecalho(4, "O que corrigir primeiro?",
                        "Prioridade = pontos de gravidade (Crítica 5, Alta 3, Média 1 por regra) × (1 + ln(1 + leituras)). "
-                       "A planilha excel/solicitacao-correcao.xlsx traz a mesma fila com status e formulário."))
+                       "A planilha projetos/excel/solicitacao-correcao.xlsx traz a mesma fila com status e formulário."))
     v.append(visual(4, "slicer", 24, 88, 240, 296,
                     config("slicer", {"Values": [coluna("Produto", "tipo_correcao")]}), "Tipo de correção"))
     v.append(cartao(4, 24, 400, 240, "Produto", "Na fila", "Produtos na fila"))

@@ -1,7 +1,7 @@
 """Carrega um snapshot extraído (data/processed/<snapshot>/) no Postgres e roda as regras.
 
 Uso:
-    uv run python src/carrega.py --snapshot 2026-11-23 [--dump-modificado "2026-11-22T03:10:00Z"]
+    uv run python projetos/python/pipeline/carrega.py --snapshot 2026-11-23 [--dump-modificado "2026-11-22T03:10:00Z"]
 
 Conexão: variável DATABASE_URL, padrão postgresql://localhost:5433/off_nestle (scripts/db.sh).
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import psycopg
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[3]  # projetos/python/pipeline → raiz
 URL_PADRAO = "postgresql://localhost:5433/off_nestle"
 CSVS = {
     "staging.produto": "produto.csv",
@@ -30,11 +30,11 @@ def copia_csv(cur, tabela: str, arquivo: Path) -> int:
 
 
 def roda_sql(cur, nome: str) -> None:
-    cur.execute((RAIZ / "sql" / nome).read_text())
+    cur.execute((RAIZ / "projetos" / "sql" / nome).read_text())
 
 
 def confere(cur) -> None:
-    texto = "\n".join(l for l in (RAIZ / "sql" / "90_conferencias.sql").read_text().splitlines()
+    texto = "\n".join(l for l in (RAIZ / "projetos" / "sql" / "90_conferencias.sql").read_text().splitlines()
                       if not l.lstrip().startswith("--"))
     for consulta in filter(str.strip, texto.split(";")):
         cur.execute(consulta)

@@ -1,20 +1,44 @@
-.venv/
-__pycache__/
-.pytest_cache/
-
-# dados: licença ODbL exige atribuição; o repositório traz o código, não os dados
+# ─── Dados ───────────────────────────────────────────────────────
+# Licença ODbL exige atribuição; o repositório traz o código, não os dados.
+# Para gerar os dados, veja "Como reproduzir" no README.
 data/raw/
 data/processed/
 data/viabilidade/
+projetos/python/saidas/
 
-# cluster Postgres local do projeto
+# ─── Dados sensíveis ─────────────────────────────────────────────
+.env
+*.env
+credenciais.txt
+
+# ─── Banco Postgres local do projeto ─────────────────────────────
 .pgdata/
 .pglog
 
-# macOS
-.DS_Store
+# ─── Python ──────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
 
-# Jupyter
+# ─── Jupyter ─────────────────────────────────────────────────────
 .ipynb_checkpoints/
 .jupyter/
 .jupyter_ystore.db
+
+# ─── Editores ────────────────────────────────────────────────────
+.vscode/
+*.code-workspace
+
+# ─── Sistema operacional ─────────────────────────────────────────
+.DS_Store
+._*
+Thumbs.db
+
+# ─── Arquivos temporários ────────────────────────────────────────
+*.tmp
+*.log
+*.bak
+~$*

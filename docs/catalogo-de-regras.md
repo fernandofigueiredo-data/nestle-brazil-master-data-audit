@@ -1,6 +1,6 @@
 # Catálogo de regras
 
-Cada regra é uma consulta em `sql/20_regras.sql` e grava uma linha por produto em `dw.fato_resultado_regra` (`passou`, `valor_observado`). As dimensões seguem a linguagem usual de governança de dados.
+Cada regra é uma consulta em `projetos/sql/20_regras.sql` e grava uma linha por produto em `dw.fato_resultado_regra` (`passou`, `valor_observado`). As dimensões seguem a linguagem usual de governança de dados.
 
 **Índice de Qualidade do Cadastro (DQI):** % de produtos que passam em **todas** as regras de severidade Crítica (R01, R03, R04 e R08). View `dw.vw_dqi_produto`.
 

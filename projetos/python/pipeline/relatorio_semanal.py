@@ -1,8 +1,8 @@
-"""Gera excel/solicitacao-correcao.xlsx a partir do Postgres: fila de correção, validador de
+"""Gera projetos/excel/solicitacao-correcao.xlsx a partir do Postgres: fila de correção, validador de
 código de barras, registro de solicitações e simulador da lupa ANVISA.
 
 Uso:
-    uv run python src/relatorio_semanal.py --snapshot 2026-11-23 [--top 100]
+    uv run python projetos/python/pipeline/relatorio_semanal.py --snapshot 2026-11-23 [--top 100]
 
 As colunas calculadas da planilha são fórmulas (prioridade, dígito verificador, lupa), para que
 quem abrir veja a regra e possa testar outros valores.
@@ -20,7 +20,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[3]  # projetos/python/pipeline → raiz
 URL_PADRAO = "postgresql://localhost:5433/off_nestle"
 
 FONTE = "Arial"
@@ -85,7 +85,7 @@ def aba_leia_me(wb, snapshot: str, n_fila: int, top: int) -> None:
                        "Média = 1 por regra reprovada. Alertas (R02) não abrem chamado."),
         ("Fonte", "Open Food Facts (licença ODbL), dump Parquet de 22/11/2026. Projeto independente, "
                   "sem vínculo com a Nestlé: mede a informação pública e colaborativa, não o cadastro interno."),
-        ("Gerado por", "src/relatorio_semanal.py (repositório nestle-brazil-master-data-audit)"),
+        ("Gerado por", "projetos/python/pipeline/relatorio_semanal.py (repositório nestle-brazil-master-data-audit)"),
     ]
     for i, (a, b) in enumerate(linhas, start=4):
         ws.cell(i, 1, a).font = Font(name=FONTE, size=10, bold=True) if a else F_NORMAL
@@ -361,7 +361,7 @@ def main() -> None:
     # openpyxl não grava valores calculados: o Excel recalcula tudo ao abrir.
     wb.calculation.fullCalcOnLoad = True
 
-    destino = RAIZ / "excel" / "solicitacao-correcao.xlsx"
+    destino = RAIZ / "projetos" / "excel" / "solicitacao-correcao.xlsx"
     destino.parent.mkdir(exist_ok=True)
     wb.save(destino)
     print(f"{destino.relative_to(RAIZ)}: {', '.join(wb.sheetnames)}")

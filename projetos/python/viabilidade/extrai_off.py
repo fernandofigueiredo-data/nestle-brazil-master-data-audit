@@ -1,9 +1,12 @@
+"""Semana 0: recorta a América Latina do dump do OFF.
+
+Uso: uv run python projetos/python/viabilidade/extrai_off.py <food.parquet> <saida.parquet>
+"""
 import sys, time, duckdb
-out = sys.argv[1]
+url, out = sys.argv[1], sys.argv[2]
 t = time.time()
 c = duckdb.connect()
 c.sql("INSTALL httpfs; LOAD httpfs; SET http_timeout=600000;")
-url = "/private/tmp/claude-501/-Users-fernandofigueiredo-Documents-projetos-Pesquisa-Porff-lio-Ia---Dados/e53a5efa-4bdb-4520-9c2d-91a505548471/scratchpad/off/raw/food.parquet"
 c.sql(f"""
 COPY (
   SELECT code, brands, brands_tags, countries_tags, categories_tags, product_name,

@@ -30,9 +30,9 @@ Postgres local (`scripts/db.sh start`, porta 5433, banco `off_nestle`). Snapshot
 | `dw.vw_fila_correcao` | produto com regra reprovada (sem alertas) | `regras_reprovadas`, `pontos_gravidade`, `prioridade`, `posicao`, `tipo_correcao`, `acao_principal`, `link_off` |
 | `dw.ref_acao_regra` | regra | `tipo_correcao`, `acao` (o que fazer quando a regra reprova) |
 
-Entregas da semana 3: `excel/solicitacao-correcao.xlsx` (`src/relatorio_semanal.py`) e `powerbi/nestle-master-data-audit.pbix` (`src/exporta_powerbi.py` + `src/visuais_powerbi.py`; ver `docs/powerbi.md`).
+Entregas da semana 3: `projetos/excel/solicitacao-correcao.xlsx` (`projetos/python/pipeline/relatorio_semanal.py`) e `projetos/powerbi/nestle-master-data-audit.pbix` (`projetos/python/pipeline/exporta_powerbi.py` + `projetos/python/pipeline/visuais_powerbi.py`; ver `projetos/powerbi/construcao.md`).
 
-Notebook: `notebooks/01_limpeza_explicada.ipynb` mostra as decisões de limpeza com os dados (só lê o banco e o dump). Para abrir: `uv run --group notebook jupyter lab notebooks/`. Ao ler `marcas_grupo.csv` com pandas, use `keep_default_na=False`: a tag `nan` (marca NAN) vira vazio no padrão.
+Notebook: `projetos/python/01_limpeza_dados.ipynb` faz a limpeza com pandas básico (nível júnior, demonstração para o portfólio) e confere os 1.158 produtos Nestlé contra o pipeline em SQL. Para abrir: `uv run --group notebook jupyter lab projetos/python/`. Estrutura de pastas segue o template de portfólio (projetos/excel, sql, powerbi, python). Ao ler `marcas_grupo.csv` com pandas, use `keep_default_na=False`: a tag `nan` (marca NAN) vira vazio no padrão.
 
 Sódio no OFF está em **gramas** por 100 g. Multiplique por 1.000 para comparar com os limites em mg.
 
