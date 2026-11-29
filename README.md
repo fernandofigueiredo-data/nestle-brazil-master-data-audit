@@ -5,9 +5,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat&logo=postgresql&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black)
 ![Excel](https://img.shields.io/badge/Excel-217346?style=flat&logo=microsoft-excel&logoColor=white)
-<!-- LinkedIn: troque SEU-USUARIO e tire o comentário
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/SEU-USUARIO)
--->
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/fernandofigueiredoalves/)
 
 > **O cadastro público dos produtos Nestlé vendidos no Brasil é bom o bastante para um consumidor, um varejista ou um app de nutrição confiar nele? Onde estão os buracos, e o que corrigir primeiro?**
 
@@ -65,7 +63,7 @@ Peça de portfólio para vagas de Master Data e BI. Ela cobre o caminho inteiro 
 ### 📈 Power BI: painel de qualidade do cadastro
 **Ferramentas:** Power BI, DAX
 **Dados:** 5 tabelas exportadas do Postgres (15.365 linhas)
-**Resultado principal:** 5 páginas (visão geral, marcas, benchmark, lupa ANVISA e fila) com 17 medidas DAX, conferidas contra o SQL.
+**Resultado principal:** 5 páginas (visão geral, marcas, benchmark, lupa ANVISA e fila) com 17 medidas DAX, conferidas contra o SQL, e layout reorganizado num grid de 12 colunas.
 📁 [Ver projeto](projetos/powerbi/)
 
 ---
@@ -143,7 +141,7 @@ nestle-brazil-master-data-audit/
 ## Contato
 
 - 💻 GitHub: [github.com/fernandofigueiredo-data](https://github.com/fernandofigueiredo-data)
-<!-- - 💼 LinkedIn: [linkedin.com/in/SEU-USUARIO](https://linkedin.com/in/SEU-USUARIO) -->
+- 💼 LinkedIn: [linkedin.com/in/fernandofigueiredoalves](https://www.linkedin.com/in/fernandofigueiredoalves/)
 
 ---
 
