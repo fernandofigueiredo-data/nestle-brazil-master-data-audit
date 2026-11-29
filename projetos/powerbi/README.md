@@ -29,9 +29,8 @@ Painel em 5 páginas sobre a qualidade do cadastro público dos produtos Nestlé
 
 | Arquivo | Descrição |
 |---|---|
-| `nestle-master-data-audit.pbix` | O painel (5 páginas, 5 tabelas, 17 medidas) |
-| `nestle-master-data-audit_reorganizado.pbix` | O mesmo painel com o layout reorganizado (grid de 12 colunas, leitura em Z), feito com a skill [powerbi-layout-agent-automation](https://github.com/fernandofigueiredo-data/powerbi-layout-agent-automation). Muda só posição e tamanho dos visuais; nota de layout de 83,0 para 97,6 |
-| `layout_nestle-master-data-audit/` | Inventário antes e depois, proposta do motor e `antes_depois.html` (esquema das 5 páginas) |
+| `nestle-master-data-audit.pbix` | O painel (5 páginas, 5 tabelas, 17 medidas), com o layout reorganizado em 29/11/2026 |
+| `layout_nestle-master-data-audit/` | Registro da reorganização do layout: inventário antes e depois, proposta do motor e `antes_depois.html` (esquema das 5 páginas) |
 | `construcao.md` | Páginas, modelo, como foi montado, como atualizar e o que falta conferir |
 
 <!-- Coloque aqui um print do painel aberto no Power BI Desktop ou no Service:
@@ -50,6 +49,10 @@ DQI do grupo = DIVIDE(SUM(Grupo[aprovados_criticas]), SUM(Grupo[produtos]))
 ```
 
 A lista completa está em `projetos/python/pipeline/exporta_powerbi.py` (`MEDIDAS`).
+
+## Layout
+
+O layout foi reorganizado com a skill [powerbi-layout-agent-automation](https://github.com/fernandofigueiredo-data/powerbi-layout-agent-automation): grid de 12 colunas em 1280×720 (unidade de 8 px, margem de 24 px, calha de 16 px) e leitura em Z. Só posição e tamanho dos visuais mudaram, conferido com `compare_pbix.py`. A nota de layout foi de 83,0 para 97,6. Nas páginas de marcas e da fila, a tabela que responde à pergunta da página ficou com altura cheia. As posições estão também em `projetos/python/pipeline/visuais_powerbi.py`.
 
 ## Limitações
 

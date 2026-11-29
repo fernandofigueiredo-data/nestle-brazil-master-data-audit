@@ -2,6 +2,13 @@
 
 Cada escolha de limpeza ou de regra, com o número que a justificou. Mais recente no topo. Os números de cada seção são os da data dela; os atuais estão no README.
 
+## Layout do painel Power BI (29/11/2026)
+
+- **Reorganizado com a skill [powerbi-layout-agent-automation](https://github.com/fernandofigueiredo-data/powerbi-layout-agent-automation)** (v0.3.1): grid de 12 colunas em 1280×720 (unidade de 8 px, margem de 24 px, calha de 16 px) e leitura em Z. Só posição e tamanho dos 25 visuais mudaram (`compare_pbix.py`: ok). A nota de layout foi de 83,0 para 97,6. O registro está em `projetos/powerbi/layout_nestle-master-data-audit/`.
+- **Dois ajustes manuais na proposta do motor.** Em "Marcas e dimensões", a tabela por marca, que responde à pergunta da página, ficou à esquerda com altura cheia; o motor a levava para a base com 256 px. Na "Fila de correção", a tabela da fila ocupa 10 colunas em altura cheia, com o filtro e o cartão na coluna da direita.
+- **A versão reorganizada substituiu o `.pbix` original**, e as posições em `projetos/python/pipeline/visuais_powerbi.py` foram atualizadas para bater com ela (25 de 25 visuais iguais). Assim, montar o painel de novo pelo código não volta ao layout antigo.
+- **Não conferido:** a aparência no Power BI Desktop. O pbix-mcp não desenha a página; o cartão "Produtos na fila", que ficou 48 px mais estreito, é o primeiro lugar a olhar.
+
 ## Marca `nestle-ninho` (29/11/2026)
 
 O notebook de limpeza com pandas (`projetos/python/01_limpeza_dados.ipynb`) achou 2 produtos Ninho fora da contagem. Quem cadastrou escreveu "Nestlé Ninho" sem vírgula, e a marca virou uma tag só, `nestle-ninho`, que não estava na lista. Os dois produtos são "LEITE PO NINHO INTEGRAL" (7891000325858, prefixo da Nestlé, 16 leituras) e "Leite Nestlé Ninho Zero Lactose" (7898215157410).
