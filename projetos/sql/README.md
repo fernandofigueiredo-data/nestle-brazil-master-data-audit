@@ -16,8 +16,8 @@ Modelo dimensional no PostgreSQL com os 38.336 produtos do Brasil no Open Food F
 
 - **DQI da Nestlé: 26,2%** dos produtos passam em todas as regras críticas, contra 19,0% no resto do Brasil. A Nestlé fica em 9º entre 20 empresas.
 - **R07 (energia × macronutrientes) reprova 19,8%** dos produtos Nestlé avaliados: 167 dos 184 têm gordura digitada como 0 g.
-- **1.114 produtos na fila de correção**, priorizada por gravidade × (1 + ln(1 + leituras)).
-- **Só 288 produtos Nestlé (24,9%)** têm os dados para conferir a lupa da ANVISA; 147 deles teriam ao menos um selo "alto em".
+- **1.115 produtos na fila de correção**, priorizada por gravidade × (1 + ln(1 + leituras)).
+- **Só 288 produtos Nestlé (24,8%)** têm os dados para conferir a lupa da ANVISA; 147 deles teriam ao menos um selo "alto em".
 
 ## Arquivos
 

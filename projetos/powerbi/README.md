@@ -22,8 +22,8 @@ Painel em 5 páginas sobre a qualidade do cadastro público dos produtos Nestlé
 ## Principais resultados
 
 - **DQI: 26,2%** dos produtos Nestlé passam em todas as regras críticas (resto do Brasil: 19,0%)
-- **1.114 produtos na fila de correção**
-- **288 produtos (24,9%) verificáveis na lupa**; 147 deles com ao menos um selo
+- **1.115 produtos na fila de correção**
+- **288 produtos (24,8%) verificáveis na lupa**; 147 deles com ao menos um selo
 
 ## Arquivos
 

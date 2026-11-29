@@ -13,7 +13,7 @@ A planilha que um analista de Master Data usaria no dia a dia: a fila dos produt
 
 ## Principais resultados
 
-- **Fila:** os 100 produtos mais prioritários de 1.114 com alguma regra reprovada. A prioridade é `pontos de gravidade × (1 + LN(1 + leituras))`.
+- **Fila:** os 100 produtos mais prioritários de 1.115 com alguma regra reprovada. A prioridade é `pontos de gravidade × (1 + LN(1 + leituras))`.
 - **Conferida sem Excel:** as fórmulas foram calculadas com a biblioteca `formulas`. Zero erros, e as 100 prioridades da aba Fila são iguais às do banco.
 - **Exemplo real** na aba Solicitações: o Bono Fininho Chocolate declara 443 kcal por 100 g com gordura de 0 g e reprova na R07.
 
@@ -31,7 +31,7 @@ A planilha que um analista de Master Data usaria no dia a dia: a fila dos produt
 | Solicitações | Registro de pedidos; produto, regra e prioridade se preenchem sozinhos |
 | Lupa | Simulador da rotulagem frontal (IN 75/2020, Anexo XV) |
 | Regras | Catálogo das 12 regras, com severidade e ação sugerida |
-| Produtos | Todos os 1.158 produtos Nestlé, base das buscas |
+| Produtos | Todos os 1.160 produtos Nestlé, base das buscas |
 
 ## Tecnologias
 

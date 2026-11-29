@@ -32,7 +32,7 @@ Postgres local (`scripts/db.sh start`, porta 5433, banco `off_nestle`). Snapshot
 
 Entregas da semana 3: `projetos/excel/solicitacao-correcao.xlsx` (`projetos/python/pipeline/relatorio_semanal.py`) e `projetos/powerbi/nestle-master-data-audit.pbix` (`projetos/python/pipeline/exporta_powerbi.py` + `projetos/python/pipeline/visuais_powerbi.py`; ver `projetos/powerbi/construcao.md`).
 
-Notebook: `projetos/python/01_limpeza_dados.ipynb` faz a limpeza com pandas básico (nível júnior, demonstração para o portfólio) e confere os 1.158 produtos Nestlé contra o pipeline em SQL. Para abrir: `uv run --group notebook jupyter lab projetos/python/`. Estrutura de pastas segue o template de portfólio (projetos/excel, sql, powerbi, python). Ao ler `marcas_grupo.csv` com pandas, use `keep_default_na=False`: a tag `nan` (marca NAN) vira vazio no padrão.
+Notebook: `projetos/python/01_limpeza_dados.ipynb` faz a limpeza com pandas básico (nível júnior, demonstração para o portfólio) e confere os 1.160 produtos Nestlé contra o pipeline em SQL. Para abrir: `uv run --group notebook jupyter lab projetos/python/`. Estrutura de pastas segue o template de portfólio (projetos/excel, sql, powerbi, python). Ao ler `marcas_grupo.csv` com pandas, use `keep_default_na=False`: a tag `nan` (marca NAN) vira vazio no padrão.
 
 Sódio no OFF está em **gramas** por 100 g. Multiplique por 1.000 para comparar com os limites em mg.
 
