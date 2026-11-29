@@ -76,6 +76,14 @@ Peça de portfólio para vagas de Master Data e BI. Ela cobre o caminho inteiro 
 
 ---
 
+### 📑 Apresentação: resultados em PowerPoint
+**Ferramentas:** PowerPoint, python-pptx, PostgreSQL
+**Dados:** os números do snapshot, consultados direto do banco
+**Resultado principal:** 9 slides no formato contexto → dados → insight → implicações → próximos passos, respondendo às quatro perguntas do projeto.
+📁 [Ver projeto](projetos/apresentacao/) | 📄 [Ver em PDF](projetos/apresentacao/nestle-master-data-audit.pdf)
+
+---
+
 ## Como funciona
 
 ```
@@ -121,7 +129,8 @@ nestle-brazil-master-data-audit/
 │   │   └── viabilidade/           ← scripts da semana 0
 │   ├── sql/                       ← schema, carga, regras, views e conferências
 │   ├── powerbi/                   ← .pbix e como foi montado
-│   └── excel/                     ← planilha de solicitação de correção
+│   ├── excel/                     ← planilha de solicitação de correção
+│   └── apresentacao/              ← resultados em PowerPoint e PDF
 ├── data/ref/marcas_grupo.csv      ← lista de marcas revisada à mão
 ├── docs/                          ← catálogo de regras e decisões
 ├── scripts/db.sh                  ← banco Postgres local
