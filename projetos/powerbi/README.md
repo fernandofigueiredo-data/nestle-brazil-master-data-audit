@@ -30,6 +30,8 @@ Painel em 5 páginas sobre a qualidade do cadastro público dos produtos Nestlé
 | Arquivo | Descrição |
 |---|---|
 | `nestle-master-data-audit.pbix` | O painel (5 páginas, 5 tabelas, 17 medidas) |
+| `nestle-master-data-audit_reorganizado.pbix` | O mesmo painel com o layout reorganizado (grid de 12 colunas, leitura em Z), feito com a skill [powerbi-layout-agent-automation](https://github.com/fernandofigueiredo-data/powerbi-layout-agent-automation). Muda só posição e tamanho dos visuais; nota de layout de 83,0 para 97,6 |
+| `layout_nestle-master-data-audit/` | Inventário antes e depois, proposta do motor e `antes_depois.html` (esquema das 5 páginas) |
 | `construcao.md` | Páginas, modelo, como foi montado, como atualizar e o que falta conferir |
 
 <!-- Coloque aqui um print do painel aberto no Power BI Desktop ou no Service:

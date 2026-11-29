@@ -1,0 +1,444 @@
+{
+  "arquivo": "projetos/powerbi/nestle-master-data-audit.pbix",
+  "formato": "legado",
+  "pages": [
+    {
+      "name": "Visão geral",
+      "internal_name": "ReportSection1",
+      "type": "normal",
+      "hidden": false,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "id": "dee517fec4ff4149",
+          "type": "textbox",
+          "x": 24.0,
+          "y": 12.0,
+          "width": 1232.0,
+          "height": 64.0,
+          "z": 0,
+          "role": "identidade",
+          "role_sugerido": true
+        },
+        {
+          "id": "982b497a02414035",
+          "type": "card",
+          "x": 24.0,
+          "y": 88.0,
+          "width": 296.0,
+          "height": 112.0,
+          "z": 1000,
+          "title": "DQI · passa em todas as críticas",
+          "fields": [
+            "Produto.DQI"
+          ],
+          "role": "kpi",
+          "role_sugerido": true,
+          "principal": true,
+          "principal_sugerido": true
+        },
+        {
+          "id": "27c76d5542fd4925",
+          "type": "card",
+          "x": 336.0,
+          "y": 88.0,
+          "width": 296.0,
+          "height": 112.0,
+          "z": 2000,
+          "title": "Produtos Nestlé no Brasil",
+          "fields": [
+            "Produto.Produtos"
+          ],
+          "role": "kpi",
+          "role_sugerido": true
+        },
+        {
+          "id": "d444df62592b4c7b",
+          "type": "card",
+          "x": 648.0,
+          "y": 88.0,
+          "width": 296.0,
+          "height": 112.0,
+          "z": 3000,
+          "title": "Produtos na fila de correção",
+          "fields": [
+            "Produto.Na fila"
+          ],
+          "role": "kpi",
+          "role_sugerido": true
+        },
+        {
+          "id": "65b086d990e04a0a",
+          "type": "card",
+          "x": 960.0,
+          "y": 88.0,
+          "width": 296.0,
+          "height": 112.0,
+          "z": 4000,
+          "title": "Verificáveis na lupa ANVISA",
+          "fields": [
+            "Produto.% verificável na lupa"
+          ],
+          "role": "kpi",
+          "role_sugerido": true
+        },
+        {
+          "id": "f04710adda0b467d",
+          "type": "clusteredBarChart",
+          "x": 24.0,
+          "y": 216.0,
+          "width": 760.0,
+          "height": 480.0,
+          "z": 5000,
+          "title": "% de produtos reprovados por regra (sobre os avaliados)",
+          "fields": [
+            "Regra.regra",
+            "Resultado.% reprovação"
+          ],
+          "role": "comparacao",
+          "role_sugerido": true
+        },
+        {
+          "id": "cb93bf8d02cd4728",
+          "type": "clusteredBarChart",
+          "x": 800.0,
+          "y": 216.0,
+          "width": 456.0,
+          "height": 480.0,
+          "z": 6000,
+          "title": "Fila de correção por tipo de trabalho",
+          "fields": [
+            "Produto.tipo_correcao",
+            "Produto.Na fila"
+          ],
+          "role": "comparacao",
+          "role_sugerido": true
+        }
+      ]
+    },
+    {
+      "name": "Marcas e dimensões",
+      "internal_name": "768bbb5434a94f16a05ed6eae0dab563",
+      "type": "normal",
+      "hidden": false,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "id": "70c1f1d46ced4488",
+          "type": "textbox",
+          "x": 24.0,
+          "y": 12.0,
+          "width": 1232.0,
+          "height": 64.0,
+          "z": 0,
+          "role": "identidade",
+          "role_sugerido": true
+        },
+        {
+          "id": "94fec970d2734019",
+          "type": "slicer",
+          "x": 24.0,
+          "y": 88.0,
+          "width": 240.0,
+          "height": 608.0,
+          "z": 1000,
+          "title": "Dimensão de qualidade",
+          "fields": [
+            "Regra.dimensao"
+          ],
+          "slicer_mode": "Basic",
+          "field": "Regra.dimensao",
+          "role": "filtro",
+          "role_sugerido": true,
+          "items": 5
+        },
+        {
+          "id": "e841f856af6142bd",
+          "type": "tableEx",
+          "x": 280.0,
+          "y": 88.0,
+          "width": 560.0,
+          "height": 608.0,
+          "z": 2000,
+          "title": "DQI e reprovações por marca (DQI não muda com o filtro de dimensão)",
+          "fields": [
+            "Produto.marca",
+            "Produto.Produtos",
+            "Produto.DQI",
+            "Resultado.Reprovações",
+            "Resultado.% reprovação"
+          ],
+          "role": "detalhe",
+          "role_sugerido": true,
+          "principal": true
+        },
+        {
+          "id": "45807b736bf44516",
+          "type": "clusteredBarChart",
+          "x": 856.0,
+          "y": 88.0,
+          "width": 400.0,
+          "height": 608.0,
+          "z": 3000,
+          "title": "% reprovado por dimensão",
+          "fields": [
+            "Regra.dimensao",
+            "Resultado.% reprovação"
+          ],
+          "role": "comparacao",
+          "role_sugerido": true
+        }
+      ]
+    },
+    {
+      "name": "Benchmark",
+      "internal_name": "1ffd4ce3e7a145a0b9718d7ad33bdb81",
+      "type": "normal",
+      "hidden": false,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "id": "4f9ef56452f243ed",
+          "type": "textbox",
+          "x": 24.0,
+          "y": 12.0,
+          "width": 1232.0,
+          "height": 64.0,
+          "z": 0,
+          "role": "identidade",
+          "role_sugerido": true
+        },
+        {
+          "id": "416dec4094e94dbe",
+          "type": "clusteredBarChart",
+          "x": 24.0,
+          "y": 88.0,
+          "width": 560.0,
+          "height": 608.0,
+          "z": 1000,
+          "title": "DQI por empresa",
+          "fields": [
+            "Grupo.grupo",
+            "Grupo.DQI do grupo"
+          ],
+          "role": "comparacao",
+          "role_sugerido": true,
+          "principal": true
+        },
+        {
+          "id": "ca1c5c368b604d6c",
+          "type": "clusteredBarChart",
+          "x": 600.0,
+          "y": 88.0,
+          "width": 656.0,
+          "height": 608.0,
+          "z": 2000,
+          "title": "% reprovado por regra: Nestlé × concorrentes × resto do Brasil",
+          "fields": [
+            "Regra.regra",
+            "Grupo.tipo",
+            "Benchmark.% reprovação (benchmark)"
+          ],
+          "role": "comparacao",
+          "role_sugerido": true
+        }
+      ]
+    },
+    {
+      "name": "Lupa ANVISA",
+      "internal_name": "fa7707a866aa4853aa96c9333961a974",
+      "type": "normal",
+      "hidden": false,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "id": "e5b1cb76ee5c4eab",
+          "type": "textbox",
+          "x": 24.0,
+          "y": 12.0,
+          "width": 1232.0,
+          "height": 80.0,
+          "z": 0,
+          "role": "identidade",
+          "role_sugerido": true
+        },
+        {
+          "id": "48ee206a36c94233",
+          "type": "card",
+          "x": 24.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 112.0,
+          "z": 1000,
+          "title": "Verificáveis (unidade e 3 nutrientes)",
+          "fields": [
+            "Produto.Verificáveis na lupa"
+          ],
+          "role": "kpi",
+          "role_sugerido": true,
+          "principal": true,
+          "principal_sugerido": true
+        },
+        {
+          "id": "48780c4ed6c14e9b",
+          "type": "card",
+          "x": 336.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 112.0,
+          "z": 2000,
+          "title": "% dos produtos Nestlé verificáveis",
+          "fields": [
+            "Produto.% verificável na lupa"
+          ],
+          "role": "kpi",
+          "role_sugerido": true
+        },
+        {
+          "id": "2bd16a2d59f14f7a",
+          "type": "card",
+          "x": 648.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 112.0,
+          "z": 3000,
+          "title": "Verificáveis com ao menos um selo",
+          "fields": [
+            "Produto.Com selo (verificáveis)"
+          ],
+          "role": "kpi",
+          "role_sugerido": true
+        },
+        {
+          "id": "c9a8c4cb2b16447b",
+          "type": "card",
+          "x": 960.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 112.0,
+          "z": 4000,
+          "title": "Com selo, contando dados parciais",
+          "fields": [
+            "Produto.Com selo (qualquer)"
+          ],
+          "role": "kpi",
+          "role_sugerido": true
+        },
+        {
+          "id": "918fc0ec8ad74cee",
+          "type": "clusteredBarChart",
+          "x": 24.0,
+          "y": 232.0,
+          "width": 608.0,
+          "height": 464.0,
+          "z": 5000,
+          "title": "Produtos por situação na lupa",
+          "fields": [
+            "Produto.lupa_situacao",
+            "Produto.Produtos"
+          ],
+          "role": "comparacao",
+          "role_sugerido": true
+        },
+        {
+          "id": "5a4cfb5aa3ab44d4",
+          "type": "clusteredColumnChart",
+          "x": 648.0,
+          "y": 232.0,
+          "width": 608.0,
+          "height": 464.0,
+          "z": 6000,
+          "title": "Selos \"ALTO EM\" por nutriente (contando dados parciais)",
+          "fields": [
+            "Produto.Selo açúcar adicionado",
+            "Produto.Selo gordura saturada",
+            "Produto.Selo sódio"
+          ],
+          "role": "comparacao",
+          "role_sugerido": true
+        }
+      ]
+    },
+    {
+      "name": "Fila de correção",
+      "internal_name": "e31d4700f0f24711abbb718428bfc91d",
+      "type": "normal",
+      "hidden": false,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "id": "5c61ea00529949cf",
+          "type": "textbox",
+          "x": 24.0,
+          "y": 12.0,
+          "width": 1232.0,
+          "height": 64.0,
+          "z": 0,
+          "role": "identidade",
+          "role_sugerido": true
+        },
+        {
+          "id": "222283d4a2d64d89",
+          "type": "slicer",
+          "x": 24.0,
+          "y": 88.0,
+          "width": 240.0,
+          "height": 296.0,
+          "z": 1000,
+          "title": "Tipo de correção",
+          "fields": [
+            "Produto.tipo_correcao"
+          ],
+          "slicer_mode": "Basic",
+          "field": "Produto.tipo_correcao",
+          "role": "filtro",
+          "role_sugerido": true,
+          "items": 6
+        },
+        {
+          "id": "8abbf28baff94506",
+          "type": "card",
+          "x": 24.0,
+          "y": 400.0,
+          "width": 240.0,
+          "height": 112.0,
+          "z": 2000,
+          "title": "Produtos na fila",
+          "fields": [
+            "Produto.Na fila"
+          ],
+          "role": "kpi",
+          "role_sugerido": true,
+          "principal": true,
+          "principal_sugerido": true
+        },
+        {
+          "id": "6f846f0b10b54dd3",
+          "type": "tableEx",
+          "x": 280.0,
+          "y": 88.0,
+          "width": 976.0,
+          "height": 608.0,
+          "z": 3000,
+          "title": "Fila priorizada (clique em Página no OFF para corrigir na base pública)",
+          "fields": [
+            "Produto.posicao_fila",
+            "Produto.code",
+            "Produto.produto",
+            "Produto.regras_reprovadas",
+            "Produto.prioridade",
+            "Produto.acao_principal",
+            "Produto.link_off"
+          ],
+          "role": "detalhe",
+          "role_sugerido": true
+        }
+      ]
+    }
+  ]
+}
