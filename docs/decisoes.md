@@ -1,6 +1,15 @@
 # Decisões
 
-Cada escolha de limpeza ou de regra, com o número que a justificou. Mais recente no topo.
+Cada escolha de limpeza ou de regra, com o número que a justificou. Mais recente no topo. Os números de cada seção são os da data dela; os atuais estão no README.
+
+## Marca `nestle-ninho` (29/11/2026)
+
+O notebook de limpeza com pandas (`projetos/python/01_limpeza_dados.ipynb`) achou 2 produtos Ninho fora da contagem. Quem cadastrou escreveu "Nestlé Ninho" sem vírgula, e a marca virou uma tag só, `nestle-ninho`, que não estava na lista. Os dois produtos são "LEITE PO NINHO INTEGRAL" (7891000325858, prefixo da Nestlé, 16 leituras) e "Leite Nestlé Ninho Zero Lactose" (7898215157410).
+
+- **Decisão:** `nestle-ninho` entrou em `data/ref/marcas_grupo.csv` como marca do grupo, sem exigir o prefixo GS1, como a própria `ninho`.
+- **Efeito no snapshot 1:** produtos Nestlé de 1.158 para 1.160; fila de 1.114 para 1.115 (o produto novo é de "completar cadastro"); verificáveis na lupa continuam 288, mas o percentual cai de 24,9% para 24,8%. O DQI (26,2%), o 9º lugar no benchmark e a R07 (19,8%) não mudam. Nas outras regras, a taxa da Nestlé muda no máximo 0,1 ponto (R04 68,6%, R05 21,9%, R06 86,4%, R09 4,6%, R11 33,1%, R12 67,3%).
+- **Refeito:** carga no Postgres (conferências zeradas), planilha, export do Power BI e as 5 tabelas do `.pbix`. No `.pbix`, as medidas conferem com o SQL: Produtos 1.160, DQI 26,2%, Na fila 1.115, R04 796 de 1.160.
+- **Notebook:** a marca de cada produto agora é escolhida com `sort_values(..., kind='stable')`. Sem isso, um produto com duas marcas específicas (Garoto e Talento) podia mudar de marca entre uma execução e outra.
 
 ## Notebook de limpeza (27/11/2026)
 

@@ -17,12 +17,12 @@ Nesta pasta também ficam os scripts do pipeline (`pipeline/`), que extraem os d
 
 ## Principais resultados
 
-- **1.158 produtos Nestlé**, exatamente os mesmos que o pipeline em SQL encontra, produto por produto, por outro caminho (a marca digitada, em vez das etiquetas de marca do Open Food Facts).
+- **1.160 produtos Nestlé**, exatamente os mesmos que o pipeline em SQL encontra, produto por produto, por outro caminho (a marca digitada, em vez das etiquetas de marca do Open Food Facts).
 - A padronização juntou **9.163 grafias em 7.277 marcas**. Só a Nestlé aparecia de 32 jeitos.
 - Buscar "ninho" dentro do texto traria **36 linhas de outras empresas** (Danoninho, Italianinho). Comparar a marca inteira resolve.
-- **311 produtos Nestlé (27%) estão sem unidade** (g ou ml). Em 60 deles, a unidade está escrita no texto livre: é uma correção rápida no cadastro.
+- **312 produtos Nestlé (27%) estão sem unidade** (g ou ml). Em 60 deles, a unidade está escrita no texto livre: é uma correção rápida no cadastro.
 - **82 possíveis duplicados**, como "Choco Trio 90 g" e "Choco Trio 90g", apontados sem apagar nada.
-- **Limitação encontrada:** "Nestlé Ninho", escrito sem vírgula, vira uma marca só e fica fora da lista. São 2 produtos, perdidos aqui e no SQL.
+- **Erro encontrado e corrigido:** "Nestlé Ninho", escrito sem vírgula, virava uma marca só e ficava fora da lista. A grafia `nestle-ninho` entrou na lista de marcas do projeto, e os 2 produtos voltaram para a contagem, aqui e no SQL (de 1.158 para 1.160).
 
 ![Produtos Nestlé por marca e quantos estão sem unidade](marcas_sem_unidade.png)
 

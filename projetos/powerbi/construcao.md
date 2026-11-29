@@ -15,7 +15,7 @@
 ## Modelo
 
 ```
-Produto (1.158) ◄── Resultado (13.896) ──► Regra (12) ◄── Benchmark (252) ──► Grupo (21)
+Produto (1.160) ◄── Resultado (13.920) ──► Regra (12) ◄── Benchmark (252) ──► Grupo (21)
 ```
 
 - **Produto:** um produto Nestlé por linha, com DQI, fila e lupa já calculados no Postgres.

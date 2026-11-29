@@ -11,9 +11,9 @@
 
 > **O cadastro público dos produtos Nestlé vendidos no Brasil é bom o bastante para um consumidor, um varejista ou um app de nutrição confiar nele? Onde estão os buracos, e o que corrigir primeiro?**
 
-Auditoria de qualidade de dados mestres sobre os **1.158 produtos Nestlé** (incluindo Garoto, Maggi, Nescau e Ninho) que o [Open Food Facts](https://world.openfoodfacts.org) lista no Brasil. O método é o de um time de Master Data: limpeza, regras de validação em SQL, índice de qualidade, benchmark contra concorrentes e fila de correção.
+Auditoria de qualidade de dados mestres sobre os **1.160 produtos Nestlé** (incluindo Garoto, Maggi, Nescau e Ninho) que o [Open Food Facts](https://world.openfoodfacts.org) lista no Brasil. O método é o de um time de Master Data: limpeza, regras de validação em SQL, índice de qualidade, benchmark contra concorrentes e fila de correção.
 
-> **Projeto independente, sem vínculo com a Nestlé.** Usa apenas dados públicos do Open Food Facts (licença [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)). O que se mede é a qualidade da informação **pública e colaborativa**: 1.157 dos 1.158 cadastros foram feitos pela comunidade, não pelo fabricante.
+> **Projeto independente, sem vínculo com a Nestlé.** Usa apenas dados públicos do Open Food Facts (licença [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)). O que se mede é a qualidade da informação **pública e colaborativa**: 1.159 dos 1.160 cadastros foram feitos pela comunidade, não pelo fabricante.
 
 ---
 
@@ -27,12 +27,12 @@ Peça de portfólio para vagas de Master Data e BI. Ela cobre o caminho inteiro 
 
 | Indicador | Nestlé Brasil | Resto do Brasil |
 |---|--:|--:|
-| Produtos | 1.158 | 37.178 |
+| Produtos | 1.160 | 37.176 |
 | **Passam em todas as regras críticas (DQI)** | **26,2%** | **19,0%** |
-| Sem lista de ingredientes (R04) | 68,7% | 75,9% |
+| Sem lista de ingredientes (R04) | 68,6% | 75,9% |
 | Sem categoria (R03) | 57,0% | 72,3% |
-| Sem conteúdo líquido legível (R05) | 21,8% | 56,7% |
-| Tabela nutricional incompleta (R06) | 86,5% | 89,6% |
+| Sem conteúdo líquido legível (R05) | 21,9% | 56,7% |
+| Tabela nutricional incompleta (R06) | 86,4% | 89,6% |
 | Energia não bate com os macronutrientes (R07)¹ | 19,8% | 11,7% |
 | Possível duplicado (R10)¹ | 9,4% | 4,3% |
 
@@ -40,14 +40,14 @@ Peça de portfólio para vagas de Master Data e BI. Ela cobre o caminho inteiro 
 
 - **Só 1 em cada 4 produtos Nestlé passa nas regras críticas.** Ainda assim, é melhor que o resto do Brasil (19,0%). Entre 20 empresas medidas com a mesma régua, a Nestlé fica em 9º; a Kraft Heinz (47,3%) lidera.
 - **Onde a Nestlé está pior: consistência.** Dos 184 produtos que reprovam na R07, 167 têm gordura digitada como 0 g (chocolates, biscoitos, sorvetes). As concorrentes reprovam na mesma proporção (21,0%): o problema é das marcas grandes de chocolate e biscoito.
-- **1.114 produtos entram na fila de correção**, priorizada por gravidade × popularidade. 705 pedem completar o cadastro, e 374, transcrever o rótulo.
+- **1.115 produtos entram na fila de correção**, priorizada por gravidade × popularidade. 706 pedem completar o cadastro, e 374, transcrever o rótulo.
 
 ## Projetos
 
 ### 🐍 Python: limpeza dos dados com pandas
 **Ferramentas:** Python, pandas, Matplotlib
 **Dados:** 38.336 produtos do Brasil no Open Food Facts
-**Resultado principal:** a limpeza das marcas (9.163 grafias viraram 7.277) encontra os mesmos 1.158 produtos Nestlé que o pipeline em SQL, produto por produto.
+**Resultado principal:** a limpeza das marcas (9.163 grafias viraram 7.277) encontra os mesmos 1.160 produtos Nestlé que o pipeline em SQL, produto por produto.
 📁 [Ver projeto](projetos/python/)
 
 ![Produtos Nestlé por marca e quantos estão sem unidade](projetos/python/marcas_sem_unidade.png)
@@ -64,7 +64,7 @@ Peça de portfólio para vagas de Master Data e BI. Ela cobre o caminho inteiro 
 
 ### 📈 Power BI: painel de qualidade do cadastro
 **Ferramentas:** Power BI, DAX
-**Dados:** 5 tabelas exportadas do Postgres (15.339 linhas)
+**Dados:** 5 tabelas exportadas do Postgres (15.365 linhas)
 **Resultado principal:** 5 páginas (visão geral, marcas, benchmark, lupa ANVISA e fila) com 17 medidas DAX, conferidas contra o SQL.
 📁 [Ver projeto](projetos/powerbi/)
 
@@ -72,7 +72,7 @@ Peça de portfólio para vagas de Master Data e BI. Ela cobre o caminho inteiro 
 
 ### 📊 Excel: planilha de solicitação de correção
 **Ferramentas:** Excel (fórmulas, validação de dados, formatação condicional), gerado com openpyxl
-**Dados:** a fila priorizada e os 1.158 produtos
+**Dados:** a fila priorizada e os 1.160 produtos
 **Resultado principal:** a fila de correção com status e responsável, um validador de código de barras GS1 e um simulador da lupa ANVISA, tudo em fórmulas.
 📁 [Ver projeto](projetos/excel/)
 

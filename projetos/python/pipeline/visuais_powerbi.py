@@ -74,7 +74,7 @@ def especificacao() -> list[dict]:
     v = []
     # 0 · Visão geral
     v.append(cabecalho(0, "Quão confiável é o cadastro público dos produtos Nestlé?",
-                       "1.158 produtos no Brasil · Open Food Facts, snapshot de 23/11/2026 · DQI = % que passa "
+                       "1.160 produtos no Brasil · Open Food Facts, snapshot de 23/11/2026 · DQI = % que passa "
                        "em todas as regras críticas (R01, R03, R04, R08)"))
     for i, (tab, nome, tit) in enumerate([
             ("Produto", "DQI", "DQI (passa nas críticas)"), ("Produto", "Produtos", "Produtos Nestlé"),
