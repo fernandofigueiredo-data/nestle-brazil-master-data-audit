@@ -19,6 +19,8 @@ Auditoria de qualidade de dados mestres sobre os **1.160 produtos Nestlé** (inc
 
 Peça de portfólio para vagas de Master Data e BI. Ela cobre o caminho inteiro de um dado de cadastro: da extração de um arquivo público de 8 GB à planilha que o analista usa para pedir correções, passando pela limpeza em pandas, pelas regras em SQL e por um painel em Power BI. Cada decisão de limpeza está registrada com o número que a justificou ([docs/decisoes.md](docs/decisoes.md)).
 
+Desenvolvido com apoio de IA (Claude Code). As perguntas, as regras e cada decisão de limpeza estão registradas com a justificativa, e os números foram conferidos por dois caminhos independentes: o pipeline em SQL e o notebook em pandas chegam aos mesmos 1.160 produtos.
+
 <!-- Opcional: 1 ou 2 frases sobre você (formação, área atual, que tipo de vaga busca). -->
 
 ## Resultados (snapshot de 23/11/2026)
@@ -133,8 +135,10 @@ nestle-brazil-master-data-audit/
 │   └── apresentacao/              ← resultados em PowerPoint e PDF
 ├── data/ref/marcas_grupo.csv      ← lista de marcas revisada à mão
 ├── docs/                          ← catálogo de regras e decisões
+├── contexto.md                    ← objetivo, público e perguntas do projeto (memória da análise)
 ├── scripts/db.sh                  ← banco Postgres local
-└── tests/                         ← testes das funções de código de barras
+├── tests/                         ← testes das funções de código de barras
+└── LICENSE                        ← MIT para o código; os dados seguem a ODbL
 ```
 
 ## Status
@@ -154,4 +158,4 @@ nestle-brazil-master-data-audit/
 
 ---
 
-*Dados: Open Food Facts (licença ODbL), dump de 22/11/2026, https://world.openfoodfacts.org*
+*Código: licença MIT ([LICENSE](LICENSE)). Dados: Open Food Facts (licença ODbL), dump de 22/11/2026, https://world.openfoodfacts.org*
