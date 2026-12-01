@@ -39,8 +39,9 @@ Sem o Power BI Desktop, que não roda no Mac, com o editor [pbix-mcp](https://py
 
 1. `uv run python projetos/python/pipeline/exporta_powerbi.py --snapshot 2026-11-23`: lê as views do Postgres e grava um NDJSON por tabela, mais `modelo.json` (colunas, tipos, relações e medidas), em `data/processed/<snapshot>/powerbi/`.
 2. `pbix_create`, com as tabelas, as relações e as medidas do `modelo.json`.
-3. `uv run python projetos/python/pipeline/visuais_powerbi.py`: gera a configuração de cada visual (posição, campos e ordenação). Cada item vira uma chamada a `pbix_add_visual`, seguida de `pbix_format_visual` para o título.
-4. `pbix_doctor`: diagnóstico de todas as camadas do arquivo (sem erros), e `pbix_evaluate_dax` para conferir as medidas contra o SQL.
+3. `pbix_set_theme` com [tema-master-data-audit.json](tema-master-data-audit.json) (cores, Arial, fundo da página e cartões).
+4. `uv run python projetos/python/pipeline/visuais_powerbi.py`: gera a configuração de cada visual (posição, campos e ordenação). Cada item vira uma chamada a `pbix_add_visual`, seguida de `pbix_format_visual` para o título.
+5. `pbix_doctor`: diagnóstico de todas as camadas do arquivo (sem erros), e `pbix_evaluate_dax` para conferir as medidas contra o SQL.
 
 ## Como atualizar para um novo snapshot
 
@@ -52,6 +53,5 @@ Os dados estão embutidos no arquivo: não há conexão com o Postgres, então o
 
 ## O que ainda falta conferir no Power BI
 
-- **Aparência:** o arquivo não foi aberto no Power BI Desktop nem no Service. Pode haver rótulo cortado, fonte diferente ou visual que precise de ajuste fino de tamanho.
-- **PDF e GIF para o README:** exportar no Power BI (Arquivo → Exportar → PDF) e gravar uma navegação de 20 segundos pelas páginas.
-- **Cor de destaque da Nestlé no benchmark:** hoje todas as barras têm a mesma cor. No Desktop, dá para destacar a barra da Nestlé com formatação condicional por `Grupo[e_nestle]`.
+- **Aparência:** conferida na versão publicada no Power BI Service, antes e depois do tema e dos ajustes de acabamento (prints em `prints/`, 30/11/2026). Os textos que ainda ficam apertados estão em "Limitações", no README desta pasta.
+- **GIF para o README:** os prints das 5 páginas já estão no README; falta gravar uma navegação de 20 segundos pelas páginas.

@@ -2,6 +2,25 @@
 
 Cada escolha de limpeza ou de regra, com o número que a justificou. Mais recente no topo. Os números de cada seção são os da data dela; os atuais estão no README.
 
+## Tema do painel Power BI (30/11/2026)
+
+- **O painel ganhou o design system da apresentação** (`projetos/powerbi/tema-master-data-audit.json`), aplicado com `pbix_set_theme` no lugar do tema "Cadastro em dia". Ficaram fundo `#F4F1ED` com cartões brancos, Arial, títulos em marrom oak, números em azul e barras em cinza quente, com o que importa em azul por ponto de dado.
+- **Fundo da página opaco.** O fundo era transparente e, no modo escuro do navegador, a página publicada aparecia preta, com os números quase sumindo.
+- **Cinza mais escuro no painel.** O `#B5A898` dos slides tem 2,3:1 sobre branco; nas barras do painel entra o `#978A78` (3,4:1), acima do mínimo de 3:1 do WCAG para elementos gráficos.
+- **Cores fixas dos cabeçalhos** trocadas pelas do tema (`#1F3A5F` → `#64513D`, `#555555` → `#6B6159`), também em `visuais_powerbi.py`.
+- Conferido: `pbix_doctor` sem erros e as mesmas medidas (Produtos 1.160, DQI 26,2%, Na fila 1.115). Republicado e conferido nos prints novos de `projetos/powerbi/prints/` (mesmo dia): tema, cabeçalhos, nomes de marca e Nestlé em azul no benchmark aparecem como esperado.
+
+## Acabamento do painel Power BI (30/11/2026)
+
+Os prints da versão publicada (Power BI Service, "publicar na web") mostraram seis defeitos que o pbix-mcp não enxerga, porque não desenha a página. Todos foram corrigidos no `.pbix` e no código que o gera (`visuais_powerbi.py` e `exporta_powerbi.py`), sem mexer em medidas. Conferido: `pbix_doctor` sem erros, as mesmas medidas (Produtos 1.160, DQI 26,2%, Na fila 1.115) e as 25 posições iguais às do código.
+
+- **Cabeçalho de 64 para 80 px.** O subtítulo da Visão geral cortava embaixo. O conteúdo das páginas 1, 2, 3 e 5 desceu 16 px e perdeu 16 px de altura, como já era na Lupa.
+- **Sem título de eixo nem cabeçalho de segmentador.** Mostravam o nome cru do campo (`regra`, `tipo_correcao`, `dimensao`). O título de cada visual já diz o que ele mostra.
+- **Rótulos das regras no Benchmark.** O gráfico perdeu largura na reorganização, e os rótulos truncavam ("R01 · Código de ba…"). O eixo de categorias ganhou mais espaço (`maxMarginFactor` 40%).
+- **Tabela da fila sem rolagem horizontal.** Ganhou larguras fixas (992 de 1.024 px), quebra de linha, e o link do OFF virou ícone (coluna `WebUrl`).
+- **Caminho da planilha.** O subtítulo da fila ainda citava `excel/`; passou a `projetos/excel/`.
+- **Nome de exibição da marca.** O painel mostrava a tag do OFF ("nestle", "nestl", "nature-s-heart"). O exportador agora traduz por um mapa (`NOMES_MARCA`) e junta as variantes da mesma marca: 52 tags viraram 39 marcas, e "Nestlé" passou a ter 730 produtos (720 + `nestl` + `nestle5`). A marca só muda no painel; o SQL e a planilha continuam com a tag.
+
 ## Layout do painel Power BI (29/11/2026)
 
 - **Reorganizado com a skill [powerbi-layout-agent-automation](https://github.com/fernandofigueiredo-data/powerbi-layout-agent-automation)** (v0.3.1): grid de 12 colunas em 1280×720 (unidade de 8 px, margem de 24 px, calha de 16 px) e leitura em Z. Só posição e tamanho dos 25 visuais mudaram (`compare_pbix.py`: ok). A nota de layout foi de 83,0 para 97,6. O registro está em `projetos/powerbi/layout_nestle-master-data-audit/`.

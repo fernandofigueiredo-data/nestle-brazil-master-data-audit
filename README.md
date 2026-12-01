@@ -66,7 +66,9 @@ Desenvolvido com apoio de IA (Claude Code). As perguntas, as regras e cada decis
 **Ferramentas:** Power BI, DAX
 **Dados:** 5 tabelas exportadas do Postgres (15.365 linhas)
 **Resultado principal:** 5 páginas (visão geral, marcas, benchmark, lupa ANVISA e fila) com 17 medidas DAX, conferidas contra o SQL, e layout reorganizado num grid de 12 colunas.
-📁 [Ver projeto](projetos/powerbi/)
+📁 [Ver projeto](projetos/powerbi/) | 🌐 [Ver painel online](https://app.powerbi.com/view?r=eyJrIjoiMWVkYWI3ODItN2M4Mi00ZWM5LThlMzMtY2NiODFiZDAyYmJjIiwidCI6IjI2MGZmOWM5LTM4OGYtNDdiYi04NjlhLTc3YTk1N2JmNzA4MiJ9)
+
+![Painel Power BI: visão geral](projetos/powerbi/prints/1_visao_geral.png)
 
 ---
 
