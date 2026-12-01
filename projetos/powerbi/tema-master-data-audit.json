@@ -1,0 +1,266 @@
+{
+  "name": "Master Data Audit",
+  "dataColors": [
+    "#978A78",
+    "#0072AD",
+    "#64513D",
+    "#4E9ACB",
+    "#A8742F",
+    "#B23A2E",
+    "#6B6159",
+    "#C9BEAF"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#2E2A26",
+  "tableAccent": "#64513D",
+  "good": "#0072AD",
+  "neutral": "#978A78",
+  "bad": "#B23A2E",
+  "maximum": "#64513D",
+  "center": "#978A78",
+  "minimum": "#F4F1ED",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Arial",
+      "fontSize": 32,
+      "color": "#0072AD"
+    },
+    "title": {
+      "fontFace": "Arial",
+      "fontSize": 12,
+      "color": "#64513D"
+    },
+    "header": {
+      "fontFace": "Arial",
+      "fontSize": 12,
+      "color": "#64513D"
+    },
+    "label": {
+      "fontFace": "Arial",
+      "fontSize": 10,
+      "color": "#2E2A26"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F1ED"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F1ED"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontFamily": "Arial",
+            "fontColor": {
+              "solid": {
+                "color": "#64513D"
+              }
+            },
+            "bold": true
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DDD5CB"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "categoryAxis": [
+          {
+            "fontFamily": "Arial",
+            "labelColor": {
+              "solid": {
+                "color": "#2E2A26"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#E6E0D8"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontFamily": "Arial",
+            "labelColor": {
+              "solid": {
+                "color": "#6B6159"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#E6E0D8"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "fontFamily": "Arial",
+            "color": {
+              "solid": {
+                "color": "#2E2A26"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "fontFamily": "Arial",
+            "labelColor": {
+              "solid": {
+                "color": "#2E2A26"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "fontFamily": "Arial",
+            "color": {
+              "solid": {
+                "color": "#0072AD"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontFamily": "Arial",
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#64513D"
+              }
+            }
+          }
+        ],
+        "values": [
+          {
+            "fontFamily": "Arial",
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#2E2A26"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#2E2A26"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#F4F1ED"
+              }
+            }
+          }
+        ],
+        "total": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#2E2A26"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#F4F1ED"
+              }
+            }
+          }
+        ],
+        "grid": [
+          {
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#DDD5CB"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "fontFamily": "Arial",
+            "fontColor": {
+              "solid": {
+                "color": "#2E2A26"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

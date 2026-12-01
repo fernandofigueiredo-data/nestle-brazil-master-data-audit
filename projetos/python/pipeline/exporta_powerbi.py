@@ -26,6 +26,33 @@ ROTULOS_REGRA = {
     "R10": "R10 · Duplicado", "R11": "R11 · Nome em português", "R12": "R12 · Açúcares (RDC 429)",
 }
 
+# Nome de exibição da marca no painel. A tag do Open Food Facts traz variantes da mesma marca
+# ("nestle", "nestl", "nestle5"; "kit-kat" e "kitkat"), que aqui viram um nome só. Tag fora do mapa:
+# hífen vira espaço e cada palavra ganha maiúscula.
+NOMES_MARCA = {
+    "nestle": "Nestlé", "nestl": "Nestlé", "nestle5": "Nestlé",
+    "garoto": "Garoto", "chocolates-garoto": "Garoto", "garoto-talento": "Talento", "talento": "Talento",
+    "nescafe": "Nescafé", "nescafe-dolce-gusto": "Nescafé Dolce Gusto", "dolce-gusto": "Nescafé Dolce Gusto",
+    "nescau": "Nescau", "nestle-nescau": "Nescau", "natures-heart": "Nature's Heart",
+    "nature-s-heart": "Nature's Heart", "mucilon": "Mucilon", "nestle-mucilon": "Mucilon",
+    "nestle-savory": "Nestlé Savory", "ninho": "Ninho", "nestle-ninho": "Ninho", "moca": "Moça",
+    "nestle-moca": "Moça", "nestle-naturnes": "Naturnes", "nestle-health-science": "Nestlé Health Science",
+    "chandelle": "Chandelle", "nestle-chandelle": "Chandelle", "kit-kat": "KitKat", "kitkat": "KitKat",
+    "nestle-goodnes": "Goodnes", "goodnes": "Goodnes", "nan": "NAN", "prestigio": "Prestígio",
+    "nestle-professional": "Nestlé Professional",
+}
+
+
+# Categoria de dados da coluna no Power BI: o link do OFF vira ícone clicável na tabela da fila.
+CATEGORIAS = {("Produto", "link_off"): "WebUrl"}
+
+
+def nome_marca(tag: str) -> str:
+    if tag in NOMES_MARCA:
+        return NOMES_MARCA[tag]
+    return " ".join(p.capitalize() for p in tag.split("-")) if tag and not tag.startswith("(") else tag
+
+
 # Ordem de precedência da situação na lupa: isento vale mesmo sem unidade.
 SQL_PRODUTO = """
 SELECT p.code,
@@ -171,13 +198,18 @@ def main() -> None:
             if tabela == "Regra":
                 for linha in linhas:
                     linha["regra"] = ROTULOS_REGRA[linha["regra_id"]]
+            if tabela == "Produto":
+                for linha in linhas:
+                    linha["marca"] = nome_marca(linha["marca"])
             arquivo = saida / f"{tabela}.ndjson"
             with open(arquivo, "w", encoding="utf-8") as f:
                 for linha in linhas:
                     f.write(json.dumps(linha, ensure_ascii=False) + "\n")
             modelo["tables"].append({
                 "name": tabela,
-                "columns": [{"name": c, "data_type": t} for c, t in tipos.items()],
+                "columns": [{"name": c, "data_type": t, **({"data_category": CATEGORIAS[(tabela, c)]}
+                                                           if (tabela, c) in CATEGORIAS else {})}
+                            for c, t in tipos.items()],
                 "rows_path": str(arquivo),
             })
             print(f"{tabela:10s} {len(linhas):>6,} linhas")

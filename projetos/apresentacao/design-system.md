@@ -39,6 +39,10 @@ Base: o template de apresentação de dados (5 passos: problema, dados, insight,
 | Rótulo de cartão | Arial Bold, caixa alta | o do template |
 | Fonte e nota | Arial, `#6B6159` | 10 a 11 pt |
 
+## No Power BI
+
+O mesmo design system virou o tema do painel: [projetos/powerbi/tema-master-data-audit.json](../powerbi/tema-master-data-audit.json). A única mudança é o cinza das barras: `#978A78` no lugar de `#B5A898`. No painel, as barras são o elemento principal e precisam de 3:1 de contraste sobre branco (3,4:1 contra 2,3:1).
+
 ## Gráficos
 
 - Barras horizontais, ordenadas pelo valor, com no máximo 7 categorias, como pede o template. Gráficos nativos do PowerPoint, editáveis.
