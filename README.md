@@ -15,6 +15,16 @@ Auditoria de qualidade de dados mestres sobre os **1.160 produtos Nestlé** (inc
 
 ---
 
+## In English
+
+Master data quality audit of the 1,160 Nestlé products (including Garoto, Maggi, Nescau and Ninho) listed on Open Food Facts in Brazil, following a Master Data team's workflow: cleaning in pandas, 12 validation rules in PostgreSQL, a data quality index (DQI), a benchmark against 19 competitors and a prioritized correction queue, delivered in Power BI and Excel.
+
+- **Only 26.2% of Nestlé products pass every critical rule**, still better than the rest of Brazil (19.0%). Nestlé ranks 9th of 20 companies measured with the same rules; Kraft Heinz leads with 47.3%.
+- **The main weakness is consistency:** 167 of the 184 products failing the energy-vs-macronutrients rule have fat entered as 0 g (chocolates, biscuits, ice cream).
+- **1,115 products enter the correction queue**, ranked by severity × popularity. SQL and pandas reach the same 1,160 products independently.
+
+Independent project with no affiliation to Nestlé; public Open Food Facts data (ODbL). Snapshot of 2026-11-23.
+
 ## Sobre este projeto
 
 Peça de portfólio para vagas de Master Data e BI. Ela cobre o caminho inteiro de um dado de cadastro: da extração de um arquivo público de 8 GB à planilha que o analista usa para pedir correções, passando pela limpeza em pandas, pelas regras em SQL e por um painel em Power BI. Cada decisão de limpeza está registrada com o número que a justificou ([docs/decisoes.md](docs/decisoes.md)).
